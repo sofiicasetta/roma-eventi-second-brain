@@ -1,0 +1,11 @@
+{
+  "github-autosync": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "./scripts/github-sync.sh",
+        "timeout": 30
+      }
+    ]
+  }
+}
