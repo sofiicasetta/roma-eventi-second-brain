@@ -18,5 +18,9 @@
   - Inizializzato repository Git collegato a `https://github.com/sofiicasetta/roma-eventi-second-brain.git`.
   - Configurato hook `Stop` in `.agents/hooks.json` (`.agents/scripts/github-sync.sh`) e `.gitignore`.
 
+- **2026-12-19 — Aggiornamento programmato bollettino & Lint (19–26 dicembre 2026):**
+  - Rimossi gli eventi passati (11–18 dicembre 2026) da `wiki/eventi/prossimi.md`.
+  - Aggiornato `wiki/eventi/prossimi.md` dalle fonti web pubbliche (`Zero.eu`, `Resident Advisor`, `Eventbrite`, `Xceed`, `Auditorium`, `Casa del Jazz`, siti diretti) per sabato 19 dicembre e la settimana natalizia fino al 26 dicembre 2026 (Gmail non collegato).
+
 - **2026-12-09 — Aggiornamento fonti:**
   - Aggiunto **Live Moment** (`https://livemoment.it`) alle fonti monitorate in `wiki/fonti.md`.
