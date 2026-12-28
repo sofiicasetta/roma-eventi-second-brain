@@ -1,3 +1,11 @@
+---
+zona: "Trastevere"
+arci: false
+visitato: false
+voto: ""
+lat: 41.884946
+lon: 12.471637
+---
 # Cinema Troisi
 
 #cultura

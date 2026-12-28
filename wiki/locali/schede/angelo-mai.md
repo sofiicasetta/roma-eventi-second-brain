@@ -1,3 +1,11 @@
+---
+zona: "Trastevere / Viale delle Terme di Caracalla"
+arci: false
+visitato: false
+voto: ""
+lat: 41.878411
+lon: 12.495925
+---
 # Angelo Mai
 
 #cultura

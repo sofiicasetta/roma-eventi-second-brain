@@ -12,7 +12,7 @@ from typing import Dict, List
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from brain_ai import DEFAULT_GEMINI_MODEL, analyze_flyer_bytes, ask_brain_ai, load_venues, save_raw_note
-from telegram_common import REPO_ROOT, clean_markdown, load_env, send_text, tg_request
+from telegram_common import REPO_ROOT, clean_markdown, load_env, markdown_to_telegram_html, send_text, tg_request
 
 
 def _load_newsletter_sync():
@@ -127,7 +127,8 @@ def handle_message(token: str, chat_id: str, msg: Dict, gemini_key: str, gemini_
         elif cmd in {"bollettino", "oggi", "weekend"}:
             bulletin = REPO_ROOT / "wiki" / "eventi" / "prossimi.md"
             if bulletin.exists():
-                send_text(token, chat_id, clean_markdown(bulletin.read_text(encoding="utf-8")))
+                html_body = markdown_to_telegram_html(bulletin.read_text(encoding="utf-8"))
+                send_text(token, chat_id, html_body, parse_mode="HTML")
             else:
                 send_text(token, chat_id, "Bollettino non ancora presente.")
         elif cmd in GENRE_COMMANDS:

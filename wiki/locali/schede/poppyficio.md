@@ -1,3 +1,11 @@
+---
+zona: "Centocelle"
+arci: true
+visitato: false
+voto: ""
+lat: 41.886914
+lon: 12.567055
+---
 # Poppyficio
 
 #indie

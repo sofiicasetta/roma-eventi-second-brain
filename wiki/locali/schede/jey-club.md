@@ -1,3 +1,11 @@
+---
+zona: "Ostiense"
+arci: false
+visitato: false
+voto: ""
+lat: 41.822161
+lon: 12.439664
+---
 # Jey Club
 
 #jam #jazz

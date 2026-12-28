@@ -1,3 +1,11 @@
+---
+zona: "Pigneto"
+arci: false
+visitato: false
+voto: ""
+lat: 41.890434
+lon: 12.526641
+---
 # Pierrot Le Fou
 
 #standup #indie

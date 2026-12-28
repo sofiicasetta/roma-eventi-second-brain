@@ -1,3 +1,11 @@
+---
+zona: "Portuense"
+arci: false
+visitato: false
+voto: ""
+lat: 41.86288
+lon: 12.457823
+---
 # Boogie Club
 
 #jam #jazz

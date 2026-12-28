@@ -1,3 +1,11 @@
+---
+zona: "San Lorenzo"
+arci: false
+visitato: false
+voto: ""
+lat: 41.895631
+lon: 12.512478
+---
 # Le Mura
 
 #indie #standup

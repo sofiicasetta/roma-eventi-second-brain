@@ -1,3 +1,11 @@
+---
+zona: "Mandrione / Pigneto"
+arci: true
+visitato: false
+voto: ""
+lat: 41.883783
+lon: 12.531477
+---
 # Trenta Formiche
 
 #indie

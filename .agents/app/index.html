@@ -4,96 +4,184 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Roma Second Brain</title>
+  <link rel="icon" type="image/png" href="/icon.png" />
+  <link rel="apple-touch-icon" sizes="1024x1024" href="/icon.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#ffd180" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/maplibre-gl/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl/dist/maplibre-gl.js"></script>
   <style>
     :root {
-      --bg: #0f1116;
-      --bg-elev: #171a22;
-      --bg-card: #1d212b;
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #eef0f6;
-      --muted: #9aa3b5;
-      --accent: #e88d67;
-      --accent-2: #f3c677;
+      --bg: #ffd180;
+      --ink: #141414;
+      --muted: #3d372e;
+      --lime: #c4f06b;
+      --lavender: #b095ff;
+      --pink: #ffb0f0;
+      --coral: #ff7d63;
+      --sky: #7dc9e8;
+      --butter: #fff38a;
+      --white: #ffffff;
+      --cream: #fffdf7;
+      --dock: #222222;
+      --border: #141414;
+      --border-strong: #141414;
+      --text: #141414;
+      --accent: #ff7d63;
+      --gold: #141414;
       --jam: #2ecc71;
       --standup: #f1c40f;
-      --jazz: #00bcd4;
-      --elettronica: #4f7bff;
-      --indie: #c850ff;
-      --cultura: #ff6b6b;
-      --radius: 14px;
+      --jazz: #22d3ee;
+      --elettronica: #60a5fa;
+      --indie: #d977ff;
+      --cultura: #fb7185;
+      --display: "Syne", "Arial Black", system-ui, sans-serif;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
-      background: radial-gradient(circle at top right, #1f1b2e 0%, var(--bg) 52%);
-      color: var(--text);
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--bg);
       min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
-      backdrop-filter: blur(14px);
-      background: rgba(15, 17, 22, 0.82);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 2.5px solid var(--ink);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 13px 22px;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
       align-items: center;
       justify-content: space-between;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
-    .brand-dot {
-      width: 11px;
-      height: 11px;
+    .brand img {
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 12px rgba(232, 141, 103, 0.65);
+      border: 2.5px solid var(--ink);
+      background: var(--lavender);
+      box-shadow: 3px 3px 0 var(--ink);
+      object-fit: cover;
     }
     .brand h1 {
       margin: 0;
-      font-size: 17px;
-      font-weight: 650;
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 800;
       letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.05;
     }
-    .brand span {
-      font-size: 12px;
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      font-weight: 700;
       color: var(--muted);
     }
     nav {
       display: flex;
-      gap: 6px;
       flex-wrap: wrap;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--dock);
+      border: 2.5px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
     }
     .tab-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      padding: 8px 14px;
+      border: 2px solid transparent;
+      background: #3a3a3a;
+      color: #ffffff;
+      padding: 8px 15px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 550;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: transform 0.12s ease, background 0.14s ease, color 0.14s ease;
     }
-    .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    .tab-btn:hover { background: #4e4e4e; }
     .tab-btn.active {
-      color: #121318;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--ink);
+      background: var(--white);
+      border-color: var(--ink);
     }
     main {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 24px 20px 64px;
+      padding: 26px 22px 72px;
     }
-    .view { display: none; }
+    .view { display: none; animation: fadeIn 0.2s ease; }
     .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    .hero-banner {
+      background: var(--lavender);
+      border: 2.5px solid var(--ink);
+      border-radius: 28px;
+      padding: 22px 26px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 5px 5px 0 var(--ink);
+      color: var(--ink);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-content {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex: 1;
+      min-width: 240px;
+    }
+    .hero-mascot {
+      flex-shrink: 0;
+      width: 78px;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-banner h2 {
+      margin: 0 0 6px;
+      font-family: var(--display);
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .hero-banner p {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #241f2c;
+      max-width: 660px;
+      line-height: 1.48;
+    }
+
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -101,214 +189,646 @@
       margin-bottom: 18px;
       align-items: center;
     }
-    input[type="text"], textarea, select {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 9px 13px;
+    input[type="text"], select {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 10px 16px;
       font-size: 13.5px;
+      font-weight: 600;
       font-family: inherit;
       outline: none;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.14s ease;
     }
-    input[type="text"]:focus, textarea:focus, select:focus {
-      border-color: var(--accent);
+    input[type="text"]::placeholder { color: #6c655a; }
+    input[type="text"]:focus, select:focus {
+      background: var(--butter);
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--ink);
     }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .chip {
-      border: 1px solid var(--border);
-      background: var(--bg-elev);
-      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 2px solid var(--ink);
+      background: var(--white);
+      color: var(--ink);
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
       cursor: pointer;
-      transition: all 0.14s ease;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.14s ease;
+    }
+    .chip:hover {
+      background: var(--butter);
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
     }
     .chip.active {
-      border-color: var(--accent);
-      color: var(--text);
-      background: rgba(232, 141, 103, 0.16);
+      color: var(--ink);
+      border-color: var(--ink);
+      background: var(--lime);
     }
-    .grid {
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1.5px solid var(--ink);
+    }
+
+    .spotlight-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
     }
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
+    .spotlight-card {
+      background: var(--lime);
+      border: 2.5px solid var(--ink);
+      border-radius: 26px;
+      padding: 18px 20px;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.52;
+      color: var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .spotlight-card:nth-child(3n+1) { background: var(--lime); }
+    .spotlight-card:nth-child(3n+2) { background: var(--coral); }
+    .spotlight-card:nth-child(3n) { background: var(--pink); }
+    .spotlight-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--ink);
+      color: var(--white);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .day-card {
+      background: var(--cream);
+      border: 2.5px solid var(--ink);
+      border-radius: 28px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .day-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed var(--ink);
+    }
+    .day-header h3 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .zone-block { margin-bottom: 14px; }
+    .zone-block:last-child { margin-bottom: 0; }
+    .zone-label {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--butter);
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .event-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
       display: flex;
       flex-direction: column;
       gap: 9px;
     }
-    .card h3 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 640;
-      letter-spacing: -0.01em;
+    .event-list li {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
     }
-    .meta { font-size: 12.5px; color: var(--muted); }
-    .body-text { font-size: 13.5px; line-height: 1.5; color: #d7dce6; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .venue-card {
+      background: var(--lime);
+      border: 2.5px solid var(--ink);
+      border-radius: 26px;
+      padding: 19px 19px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      color: var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .venue-card:nth-child(4n+1) { background: #c4f06b; }
+    .venue-card:nth-child(4n+2) { background: #ffb0f0; }
+    .venue-card:nth-child(4n+3) { background: #b8a2ff; }
+    .venue-card:nth-child(4n) { background: #ff9b82; }
+    .venue-card:hover {
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .venue-stripe {
+      display: none;
+    }
+    .venue-card h3 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .meta { font-size: 12.5px; font-weight: 700; color: #2c2824; }
+    .body-text { font-size: 13.5px; font-weight: 500; line-height: 1.5; color: var(--ink); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .tag {
       font-size: 11px;
-      font-weight: 600;
-      padding: 3px 9px;
+      font-weight: 800;
+      padding: 3px 10px;
       border-radius: 999px;
-      background: rgba(255,255,255,0.08);
-      color: var(--text);
+      background: var(--white);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
     }
-    .tag-jam { background: rgba(46,204,113,0.18); color: #6be89f; }
-    .tag-standup { background: rgba(241,196,15,0.18); color: #f8dc65; }
-    .tag-jazz { background: rgba(0,188,212,0.18); color: #5ce1f2; }
-    .tag-elettronica { background: rgba(79,123,255,0.20); color: #8aaaff; }
-    .tag-indie { background: rgba(200,80,255,0.18); color: #df98ff; }
-    .tag-cultura { background: rgba(255,107,107,0.18); color: #ff9c9c; }
+    .tag-jam { background: #a8f5c4; color: var(--ink); }
+    .tag-standup { background: #fff38a; color: var(--ink); }
+    .tag-jazz { background: #9ceeff; color: var(--ink); }
+    .tag-elettronica { background: #b6d6ff; color: var(--ink); }
+    .tag-indie { background: #e8bfff; color: var(--ink); }
+    .tag-cultura { background: #ffc1cf; color: var(--ink); }
+    .tag-arci { background: var(--butter); color: var(--ink); }
+
     .btn {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 10px;
+      background: var(--white);
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
       font-size: 12.5px;
-      font-weight: 550;
+      font-weight: 700;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.14s ease;
     }
-    .btn:hover { border-color: rgba(255,255,255,0.25); }
+    .btn:hover {
+      background: var(--butter);
+      transform: translate(1.5px, 1.5px);
+      box-shadow: 1.5px 1.5px 0 var(--ink);
+    }
+    .btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 0 0 0 var(--ink);
+    }
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #14151a;
-      border: none;
+      background: var(--ink);
+      color: var(--white);
+      border: 2px solid var(--ink);
+      font-weight: 800;
     }
-    .bulletin-section {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      margin-bottom: 14px;
+    .btn-primary:hover {
+      background: #2b2b2b;
+      color: var(--white);
     }
-    .bulletin-section h2 {
-      margin: 0 0 10px;
-      font-size: 16px;
-      color: var(--accent-2);
+
+    .note-box {
+      display: flex;
+      gap: 7px;
+      margin-top: auto;
+      padding-top: 6px;
     }
-    .bulletin-section ul {
-      margin: 6px 0;
-      padding-left: 18px;
-      line-height: 1.55;
-      font-size: 13.5px;
-      color: #dde2ec;
+    .note-box input {
+      flex: 1;
+      font-size: 12px;
+      padding: 7px 12px;
+      box-shadow: 2px 2px 0 var(--ink);
     }
-    .bulletin-section li { margin-bottom: 6px; }
-    .bulletin-section h3 {
-      margin: 14px 0 6px;
-      font-size: 14px;
-      color: var(--accent);
+
+    .chat-shell {
+      max-width: 860px;
+      margin: 0 auto;
     }
     .chat-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      background: var(--pink);
+      border: 2.5px solid var(--ink);
+      border-radius: 28px;
       display: flex;
       flex-direction: column;
-      height: 68vh;
-      min-height: 420px;
+      height: 64vh;
+      min-height: 430px;
       overflow: hidden;
+      box-shadow: 5px 5px 0 var(--ink);
     }
     .chat-log {
       flex: 1;
       overflow-y: auto;
-      padding: 18px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
     .msg {
       max-width: 82%;
-      padding: 11px 14px;
-      border-radius: 13px;
+      padding: 12px 16px;
+      border-radius: 20px;
       font-size: 13.5px;
-      line-height: 1.5;
+      font-weight: 600;
+      line-height: 1.52;
       white-space: pre-wrap;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
     }
     .msg.user {
       align-self: flex-end;
-      background: linear-gradient(135deg, rgba(232,141,103,0.25), rgba(243,198,119,0.20));
-      border: 1px solid rgba(232,141,103,0.35);
+      background: var(--lime);
     }
     .msg.bot {
       align-self: flex-start;
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
+      background: var(--white);
+    }
+    .msg img.flyer-preview {
+      display: block;
+      max-width: 220px;
+      border-radius: 14px;
+      margin-top: 8px;
+      border: 2px solid var(--ink);
     }
     .chat-input {
-      border-top: 1px solid var(--border);
-      padding: 12px;
+      border-top: 2.5px solid var(--ink);
+      padding: 13px 15px;
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      background: rgba(15, 17, 22, 0.55);
+      background: var(--bg);
     }
     .chat-input input[type="text"] { flex: 1; min-width: 220px; }
-    .note-box {
+
+    .panel-card {
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 26px;
+      padding: 19px 21px;
       display: flex;
-      gap: 6px;
-      margin-top: auto;
-      padding-top: 6px;
+      flex-direction: column;
+      gap: 11px;
+      color: var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
     }
-    .note-box input { flex: 1; font-size: 12px; padding: 6px 9px; }
-    .status-pill {
-      font-size: 12px;
-      color: var(--accent-2);
-      margin-left: auto;
-    }
-    a { color: var(--accent-2); }
-    pre.doc {
-      white-space: pre-wrap;
-      font-family: inherit;
-      font-size: 13px;
-      line-height: 1.55;
-      color: #d6dce8;
+    .panel-card:nth-child(4n+1) { background: var(--lime); }
+    .panel-card:nth-child(4n+2) { background: var(--lavender); }
+    .panel-card:nth-child(4n+3) { background: var(--pink); }
+    .panel-card:nth-child(4n) { background: var(--white); }
+    .panel-card h3 {
       margin: 0;
+      font-family: var(--display);
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
     }
+    .source-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .source-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .source-pill:hover {
+      background: var(--butter);
+      color: var(--ink);
+    }
+    .raw-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: var(--white);
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .status-pill {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-left: auto;
+      background: var(--butter);
+      border: 2px solid var(--ink);
+      padding: 5px 12px;
+      border-radius: 999px;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .section-title {
+      font-family: var(--display);
+      font-size: 21px;
+      font-weight: 800;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+    code {
+      background: var(--white);
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    #roma-map, #roma-illus-wrap {
+      width: 100%;
+      height: 70vh;
+      min-height: 480px;
+      border-radius: 28px;
+      border: 2.5px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+      background: #d7e2d5;
+      overflow: hidden;
+      position: relative;
+    }
+    #roma-map { background: #0d0f14; }
+    #roma-illus-wrap {
+      cursor: grab;
+      touch-action: none;
+      background: radial-gradient(circle at 38% 42%, #e1eadf 0%, #d7e2d5 62%, #cbdac8 100%);
+    }
+    #roma-illus-wrap:active { cursor: grabbing; }
+    #roma-illus-svg { width: 100%; height: 100%; display: block; user-select: none; }
+    .illus-controls {
+      position: absolute;
+      right: 16px;
+      top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 4;
+    }
+    .illus-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: var(--butter);
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 2.5px 2.5px 0 var(--ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .illus-btn:hover {
+      background: var(--white);
+      transform: translate(1px, 1px);
+      box-shadow: 1.5px 1.5px 0 var(--ink);
+    }
+    .illus-pin { cursor: pointer; }
+    .illus-pin:hover circle { stroke-width: 3; }
+    .illus-popup {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      width: min(335px, calc(100% - 32px));
+      background: var(--white);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 22px;
+      padding: 15px 17px;
+      box-shadow: 4px 4px 0 var(--ink);
+      display: none;
+      z-index: 5;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.48;
+    }
+    .illus-popup h4 {
+      margin: 7px 0 4px;
+      font-family: var(--display);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .venue-pin-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .venue-pin {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      transition: transform 0.14s ease;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .venue-pin-wrap:hover .venue-pin {
+      transform: scale(1.2);
+    }
+    .venue-pin-label {
+      margin-top: 3px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+      border: 1.5px solid var(--ink);
+      pointer-events: none;
+    }
+    .maplibregl-popup-content {
+      background: var(--white);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 14px 16px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.48;
+      min-width: 220px;
+    }
+    .maplibregl-popup-tip { border-top-color: var(--ink) !important; border-bottom-color: var(--ink) !important; }
+    .maplibregl-popup-close-button { color: var(--ink); font-size: 18px; font-weight: 800; right: 8px; top: 5px; }
+    .maplibregl-popup-content h4 {
+      margin: 0 0 4px;
+      font-family: var(--display);
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    a { color: var(--ink); font-weight: 700; }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">
-      <div class="brand-dot"></div>
-      <div>
-        <h1>Roma Second Brain</h1>
-        <span>Trastevere · San Lorenzo · Pigneto · Ostiense · Centocelle</span>
+    <div class="header-inner">
+      <div class="brand">
+        <img src="/icon.png" alt="Roma Second Brain" onerror="this.style.display='none'" />
+        <div>
+          <h1>Roma Second Brain</h1>
+          <p>Trastevere · San Lorenzo · Pigneto · Ostiense · Centocelle</p>
+        </div>
       </div>
+      <nav>
+        <button class="tab-btn active" data-tab="bollettino">Bollettino</button>
+        <button class="tab-btn" data-tab="mappa">Mappa</button>
+        <button class="tab-btn" data-tab="locali">Locali</button>
+        <button class="tab-btn" data-tab="chat">Parla col Brain</button>
+        <button class="tab-btn" data-tab="fonti">Fonti &amp; Sync</button>
+      </nav>
     </div>
-    <nav>
-      <button class="tab-btn active" data-tab="bollettino">Bollettino</button>
-      <button class="tab-btn" data-tab="locali">Locali</button>
-      <button class="tab-btn" data-tab="chat">Parla col Brain</button>
-      <button class="tab-btn" data-tab="fonti">Fonti &amp; Sync</button>
-    </nav>
   </header>
 
   <main>
+    <!-- BOLLETTINO -->
     <section id="view-bollettino" class="view active">
-      <div class="toolbar">
-        <input type="text" id="bulletin-filter" placeholder="Filtra nel bollettino (es. Trastevere, jazz, Alcazar, ARCI)..." style="flex:1;min-width:240px" />
-        <button class="btn" onclick="loadData()">Aggiorna vista</button>
+      <div class="hero-banner">
+        <div class="hero-content">
+          <div class="hero-mascot" aria-hidden="true">
+            <svg viewBox="0 0 88 88" width="76" height="76">
+              <path d="M12 18 L14 11 L16 18 L23 20 L16 22 L14 29 L12 22 L5 20 Z" fill="#fff38a" stroke="#141414" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M76 16 L77.5 11 L79 16 L84 17.5 L79 19 L77.5 24 L76 19 L71 17.5 Z" fill="#ffb0f0" stroke="#141414" stroke-width="1.8" stroke-linejoin="round"/>
+              <circle cx="44" cy="48" r="29" fill="#232328" stroke="#141414" stroke-width="3"/>
+              <circle cx="44" cy="48" r="22" fill="none" stroke="#484852" stroke-width="1.5" stroke-dasharray="18 8"/>
+              <circle cx="44" cy="48" r="13" fill="#ff7d63" stroke="#141414" stroke-width="2.5"/>
+              <circle cx="44" cy="48" r="3.2" fill="#fff38a" stroke="#141414" stroke-width="1.8"/>
+              <g transform="translate(0,-3)">
+                <rect x="24" y="34" width="16" height="11" rx="5" fill="#141414" stroke="#ff7d63" stroke-width="2.4"/>
+                <rect x="48" y="34" width="16" height="11" rx="5" fill="#141414" stroke="#ff7d63" stroke-width="2.4"/>
+                <path d="M40 39 Q44 36 48 39" fill="none" stroke="#ff7d63" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="28" y1="42" x2="34" y2="36" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="52" y1="42" x2="58" y2="36" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+              <path d="M35 58 Q44 67 53 58" fill="#ffb0f0" stroke="#141414" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h2 id="bulletin-title">Agenda Culturale &amp; Serate a Roma</h2>
+            <p id="bulletin-subtitle">Caricamento bollettino...</p>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="loadData()">↻ Aggiorna vista</button>
       </div>
-      <div id="bulletin-content"></div>
+
+      <div class="toolbar">
+        <input type="text" id="bulletin-filter" placeholder="Cerca nel bollettino (es. Trastevere, jazz, Alcazar, ARCI)..." style="flex:1;min-width:240px" />
+        <div class="chip-row" id="bulletin-quick">
+          <button class="chip active" data-q="">Tutto</button>
+          <button class="chip" data-q="trastevere">Trastevere</button>
+          <button class="chip" data-q="pigneto">Pigneto</button>
+          <button class="chip" data-q="jazz">Jazz</button>
+          <button class="chip" data-q="comedy">Stand-up</button>
+          <button class="chip" data-q="arci">ARCI</button>
+        </div>
+      </div>
+
+      <div id="bulletin-spotlight"></div>
+      <div id="bulletin-days"></div>
     </section>
 
+    <!-- MAPPA REALISTICA DI ROMA -->
+    <section id="view-mappa" class="view">
+      <div class="toolbar">
+        <div class="chip-row" id="map-genre-chips">
+          <button class="chip active" data-genre="">Tutti</button>
+          <button class="chip" data-genre="jam"><span class="dot" style="background:var(--jam)"></span>#jam</button>
+          <button class="chip" data-genre="standup"><span class="dot" style="background:var(--standup)"></span>#standup</button>
+          <button class="chip" data-genre="jazz"><span class="dot" style="background:var(--jazz)"></span>#jazz</button>
+          <button class="chip" data-genre="elettronica"><span class="dot" style="background:var(--elettronica)"></span>#elettronica</button>
+          <button class="chip" data-genre="indie"><span class="dot" style="background:var(--indie)"></span>#indie</button>
+          <button class="chip" data-genre="cultura"><span class="dot" style="background:var(--cultura)"></span>#cultura</button>
+        </div>
+        <select id="map-arci-filter">
+          <option value="">Tutti gli accessi</option>
+          <option value="no-arci">Senza tessera ARCI</option>
+          <option value="arci">Solo ARCI</option>
+        </select>
+        <select id="map-style-select">
+          <option value="illus" selected>Stile: 🎨 Mappa Illustrata Roma</option>
+          <option value="https://tiles.openfreemap.org/styles/liberty">Stile: Stradale 3D (Liberty)</option>
+          <option value="https://tiles.openfreemap.org/styles/fiord">Stile: Notturno (Fiord)</option>
+          <option value="https://tiles.openfreemap.org/styles/positron">Stile: Minimale Chiaro</option>
+        </select>
+        <select id="map-zone-jump">
+          <option value="roma">🗺 Zoom: Tutta Roma</option>
+          <option value="trastevere">📍 Trastevere</option>
+          <option value="san-lorenzo">🎓 San Lorenzo</option>
+          <option value="pigneto">⚡ Pigneto / Mandrione</option>
+          <option value="ostiense">🎸 Ostiense / Garbatella</option>
+          <option value="centocelle">🏰 Centocelle / Portonaccio</option>
+          <option value="nomentano">🎼 Nomentano / Flaminio</option>
+        </select>
+        <span class="status-pill" id="map-count"></span>
+      </div>
+      <div id="roma-illus-wrap">
+        <div class="illus-controls">
+          <button class="illus-btn" onclick="zoomIllus(0.75)" title="Zoom avanti">+</button>
+          <button class="illus-btn" onclick="zoomIllus(1.35)" title="Zoom indietro">−</button>
+          <button class="illus-btn" onclick="jumpIllusZone('roma')" title="Reset vista">⌖</button>
+        </div>
+        <svg id="roma-illus-svg" viewBox="0 0 1200 840" preserveAspectRatio="xMidYMid slice"></svg>
+        <div id="illus-popup" class="illus-popup"></div>
+      </div>
+      <div id="roma-map" style="display:none"></div>
+    </section>
+
+    <!-- LOCALI -->
     <section id="view-locali" class="view">
       <div class="toolbar">
-        <input type="text" id="venue-search" placeholder="Cerca locale, tipo o parola..." style="flex:1;min-width:210px" />
+        <input type="text" id="venue-search" placeholder="Cerca locale, musica, note..." style="flex:1;min-width:210px" />
         <select id="zone-filter">
           <option value="">Tutte le zone</option>
           <option value="trastevere">Trastevere</option>
@@ -317,45 +837,62 @@
           <option value="ostiense">Ostiense / Garbatella / Portuense</option>
           <option value="centocelle">Portonaccio / Prenestina / Centocelle</option>
         </select>
+        <select id="arci-filter">
+          <option value="">Tutti gli accessi</option>
+          <option value="arci">Solo circoli ARCI</option>
+          <option value="no-arci">Senza tessera ARCI</option>
+        </select>
       </div>
       <div class="toolbar">
         <div class="chip-row" id="genre-chips">
           <button class="chip active" data-genre="">Tutti</button>
-          <button class="chip" data-genre="jam">#jam</button>
-          <button class="chip" data-genre="standup">#standup</button>
-          <button class="chip" data-genre="jazz">#jazz</button>
-          <button class="chip" data-genre="elettronica">#elettronica</button>
-          <button class="chip" data-genre="indie">#indie</button>
-          <button class="chip" data-genre="cultura">#cultura</button>
+          <button class="chip" data-genre="jam"><span class="dot" style="background:var(--jam)"></span>#jam</button>
+          <button class="chip" data-genre="standup"><span class="dot" style="background:var(--standup)"></span>#standup</button>
+          <button class="chip" data-genre="jazz"><span class="dot" style="background:var(--jazz)"></span>#jazz</button>
+          <button class="chip" data-genre="elettronica"><span class="dot" style="background:var(--elettronica)"></span>#elettronica</button>
+          <button class="chip" data-genre="indie"><span class="dot" style="background:var(--indie)"></span>#indie</button>
+          <button class="chip" data-genre="cultura"><span class="dot" style="background:var(--cultura)"></span>#cultura</button>
         </div>
         <span class="status-pill" id="venue-count"></span>
       </div>
       <div class="grid" id="venues-grid"></div>
     </section>
 
+    <!-- CHAT -->
     <section id="view-chat" class="view">
-      <div class="toolbar">
-        <span class="meta" id="ai-status">Verifica AI...</span>
-        <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">
-          <label class="btn" style="cursor:pointer">
-            📷 Analizza Flyer
-            <input type="file" id="flyer-input" accept="image/*" style="display:none" />
-          </label>
-          <button class="btn" onclick="saveAsNote()">📝 Salva testo in raw/</button>
-          <button class="btn" onclick="resetChat()">Nuova chat</button>
+      <div class="chat-shell">
+        <div class="toolbar">
+          <span class="meta" id="ai-status">Verifica AI...</span>
+          <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">
+            <label class="btn" style="cursor:pointer">
+              📷 Carica Flyer
+              <input type="file" id="flyer-input" accept="image/*" style="display:none" />
+            </label>
+            <button class="btn" onclick="saveAsNote()">📝 Salva testo in raw/</button>
+            <button class="btn" onclick="resetChat()">Nuova chat</button>
+          </div>
         </div>
-      </div>
-      <div class="chat-box">
-        <div class="chat-log" id="chat-log">
-          <div class="msg bot">Ciao Sofia! Chiedimi cosa fare a Roma in base alle tue preferenze, quali locali hanno jam session o carica la foto di un flyer visto in giro.</div>
+        <div class="toolbar">
+          <div class="chip-row">
+            <button class="chip" onclick="quickAsk('Cosa c\'è stasera o nei prossimi giorni vicino Trastevere?')">Vicino Trastevere</button>
+            <button class="chip" onclick="quickAsk('Quali locali fanno jam session?')">Jam session</button>
+            <button class="chip" onclick="quickAsk('Dove posso vedere stand-up comedy?')">Stand-up comedy</button>
+            <button class="chip" onclick="quickAsk('Consigliami dei posti interessanti senza tessera ARCI')">Senza tessera ARCI</button>
+          </div>
         </div>
-        <form class="chat-input" onsubmit="sendChat(event)">
-          <input type="text" id="chat-text" placeholder="Scrivi una domanda (es. 'che faccio a Trastevere senza tessera ARCI?')..." />
-          <button type="submit" class="btn btn-primary">Invia</button>
-        </form>
+        <div class="chat-box">
+          <div class="chat-log" id="chat-log">
+            <div class="msg bot">Ciao Sofia! Chiedimi cosa fare a Roma in base alle tue preferenze, quali locali hanno jam session o carica qui la foto di una locandina.</div>
+          </div>
+          <form class="chat-input" onsubmit="sendChat(event)">
+            <input type="text" id="chat-text" placeholder="Scrivi una domanda libera al tuo Second Brain..." />
+            <button type="submit" class="btn btn-primary">Invia</button>
+          </form>
+        </div>
       </div>
     </section>
 
+    <!-- FONTI & SYNC -->
     <section id="view-fonti" class="view">
       <div class="toolbar">
         <button class="btn btn-primary" onclick="runSync('mail')">✉️ Scarica Gmail</button>
@@ -364,29 +901,48 @@
         <span class="status-pill" id="sync-status"></span>
       </div>
       <div class="grid">
-        <div class="card">
-          <h3>Preferenze attive</h3>
-          <pre class="doc" id="pref-doc"></pre>
+        <div class="panel-card">
+          <h3>Fonti web &amp; portali</h3>
+          <div class="source-pills" id="fonti-pills"></div>
         </div>
-        <div class="card">
+        <div class="panel-card">
           <h3>File recenti in raw/</h3>
-          <div id="raw-list" class="body-text"></div>
+          <div id="raw-list" style="display:flex;flex-direction:column;gap:6px"></div>
         </div>
-        <div class="card" style="grid-column: 1 / -1">
-          <h3>Fonti monitorate</h3>
-          <pre class="doc" id="fonti-doc"></pre>
+        <div class="panel-card">
+          <h3>Le tue preferenze</h3>
+          <div id="pref-list" class="body-text"></div>
         </div>
-        <div class="card" style="grid-column: 1 / -1">
-          <h3>Registro attività (log.md)</h3>
-          <pre class="doc" id="log-doc"></pre>
+        <div class="panel-card">
+          <h3>Ultime attività (log.md)</h3>
+          <div id="log-list" style="display:flex;flex-direction:column;gap:6px"></div>
         </div>
       </div>
     </section>
   </main>
 
   <script>
+    const GENRE_COLORS = {
+      jam: "var(--jam)",
+      standup: "var(--standup)",
+      jazz: "var(--jazz)",
+      elettronica: "var(--elettronica)",
+      indie: "var(--indie)",
+      cultura: "var(--cultura)"
+    };
+    const GENRE_HEX = {
+      jam: "#2ecc71",
+      standup: "#f1c40f",
+      jazz: "#22d3ee",
+      elettronica: "#60a5fa",
+      indie: "#d977ff",
+      cultura: "#fb7185"
+    };
     let STATE = { bulletin_md: "", venues: [], preferenze_md: "", fonti_md: "", log_md: "", raw_files: [], ai_enabled: false };
     let SELECTED_GENRE = "";
+    let MAP_GENRE = "";
+    let ROMA_MAP = null;
+    let MAP_MARKERS = [];
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -394,19 +950,16 @@
         document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
         btn.classList.add("active");
         document.getElementById("view-" + btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "mappa") initOrRefreshMap();
       });
     });
 
     function cleanLinks(s) {
-      return s
-        .replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, "$1")
-        .replace(/\[\[([^\]]+)\]\]/g, "$1");
+      return s.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, "$1").replace(/\[\[([^\]]+)\]\]/g, "$1");
     }
-
     function esc(s) {
       return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
-
     function formatInline(s) {
       let out = esc(cleanLinks(s));
       out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
@@ -418,54 +971,87 @@
     function renderBulletin() {
       const q = document.getElementById("bulletin-filter").value.trim().toLowerCase();
       const lines = STATE.bulletin_md.split("\n");
-      const sections = [];
-      let current = { title: "Riepilogo", items: [] };
+      const titleLine = lines.find(l => l.startsWith("# "));
+      if (titleLine) document.getElementById("bulletin-title").textContent = titleLine.slice(2).trim();
+      const quoteLines = lines.filter(l => l.startsWith("> ")).map(l => cleanLinks(l.slice(2).replace(/\*\*/g, "")));
+      document.getElementById("bulletin-subtitle").textContent = quoteLines[0] || "Eventi filtrati secondo le tue preferenze.";
 
-      for (const rawLine of lines) {
-        const line = rawLine.trim();
-        if (!line || line === "---" || line.startsWith("# ")) continue;
+      let spotlight = [];
+      const blocks = [];
+      let curSection = "";
+      let curDay = null;
+      let curZone = "";
+
+      for (const raw of lines) {
+        const line = raw.trim();
+        if (!line || line === "---" || line.startsWith("# ") || line.startsWith("> ")) continue;
         if (line.startsWith("## ")) {
-          if (current.items.length) sections.push(current);
-          current = { title: cleanLinks(line.slice(3)), items: [] };
-        } else {
-          current.items.push(line);
-        }
-      }
-      if (current.items.length) sections.push(current);
-
-      const container = document.getElementById("bulletin-content");
-      let html = "";
-      for (const sec of sections) {
-        const filtered = q ? sec.items.filter(i => i.toLowerCase().includes(q) || i.startsWith("### ")) : sec.items;
-        if (q && !filtered.some(i => !i.startsWith("### "))) continue;
-        let inner = "";
-        let inUl = false;
-        for (const item of filtered) {
-          if (item.startsWith("### ")) {
-            if (inUl) { inner += "</ul>"; inUl = false; }
-            inner += `<h3>${formatInline(item.slice(4))}</h3>`;
-          } else if (item.startsWith("* ") || item.startsWith("- ")) {
-            if (!inUl) { inner += "<ul>"; inUl = true; }
-            inner += `<li>${formatInline(item.slice(2))}</li>`;
-          } else if (item.startsWith("> ")) {
-            if (inUl) { inner += "</ul>"; inUl = false; }
-            inner += `<p class="meta">${formatInline(item.slice(2))}</p>`;
-          } else {
-            if (inUl) { inner += "</ul>"; inUl = false; }
-            inner += `<p class="body-text">${formatInline(item)}</p>`;
+          curSection = cleanLinks(line.slice(3));
+          curDay = null;
+          curZone = "";
+          if (!curSection.toLowerCase().includes("in evidenza") && !curSection.toLowerCase().includes("calendario")) {
+            curDay = { title: curSection, zones: [{ label: "", items: [] }] };
+            blocks.push(curDay);
           }
+          continue;
         }
-        if (inUl) inner += "</ul>";
-        html += `<div class="bulletin-section"><h2>${esc(sec.title)}</h2>${inner}</div>`;
+        if (curSection.toLowerCase().includes("in evidenza") && (line.startsWith("* ") || line.startsWith("- "))) {
+          spotlight.push(line.slice(2));
+          continue;
+        }
+        if (line.startsWith("### ")) {
+          curDay = { title: cleanLinks(line.slice(4)), zones: [] };
+          blocks.push(curDay);
+          curZone = "";
+          continue;
+        }
+        if (!curDay) continue;
+        if ((line.startsWith("* **") || line.startsWith("- **")) && line.endsWith(":")) {
+          curZone = cleanLinks(line.slice(2).replace(/\*\*/g, "").replace(/:$/, ""));
+          curDay.zones.push({ label: curZone, items: [] });
+          continue;
+        }
+        const cleanItem = line.replace(/^[*•-]\s+/, "");
+        if (!curDay.zones.length) curDay.zones.push({ label: "", items: [] });
+        curDay.zones[curDay.zones.length - 1].items.push(cleanItem);
       }
-      container.innerHTML = html || `<div class="bulletin-section"><p class="meta">Nessun elemento trovato nel bollettino.</p></div>`;
+
+      const filteredSpot = q ? spotlight.filter(s => s.toLowerCase().includes(q)) : spotlight;
+      document.getElementById("bulletin-spotlight").innerHTML = filteredSpot.length
+        ? `<h3 class="section-title">In evidenza</h3><div class="spotlight-grid">${filteredSpot
+            .map(item => `<div class="spotlight-card"><span class="spotlight-badge">★ Scelta consigliata</span><div>${formatInline(item)}</div></div>`)
+            .join("")}</div>`
+        : "";
+
+      let daysHtml = "";
+      for (const day of blocks) {
+        const dayZones = day.zones
+          .map(z => ({ label: z.label, items: q ? z.items.filter(i => i.toLowerCase().includes(q) || z.label.toLowerCase().includes(q) || day.title.toLowerCase().includes(q)) : z.items }))
+          .filter(z => z.items.length > 0);
+        if (!dayZones.length) continue;
+        daysHtml += `
+          <div class="day-card">
+            <div class="day-header"><h3>${esc(day.title)}</h3></div>
+            ${dayZones.map(z => `
+              <div class="zone-block">
+                ${z.label ? `<span class="zone-label">${esc(z.label)}</span>` : ""}
+                <ul class="event-list">${z.items.map(i => `<li>${formatInline(i)}</li>`).join("")}</ul>
+              </div>`).join("")}
+          </div>`;
+      }
+      document.getElementById("bulletin-days").innerHTML = daysHtml || `<div class="day-card"><p class="meta">Nessun evento corrisponde al filtro.</p></div>`;
     }
 
     function renderVenues() {
       const q = document.getElementById("venue-search").value.trim().toLowerCase();
       const zone = document.getElementById("zone-filter").value.toLowerCase();
+      const arci = document.getElementById("arci-filter").value;
+
       const list = STATE.venues.filter(v => {
         if (SELECTED_GENRE && !v.tags.includes(SELECTED_GENRE)) return false;
+        const isArci = v.tipo.toLowerCase().includes("arci");
+        if (arci === "arci" && !isArci) return false;
+        if (arci === "no-arci" && isArci) return false;
         if (zone) {
           const z = v.zona.toLowerCase();
           if (zone === "san lorenzo" && !(z.includes("san lorenzo") || z.includes("nomentano"))) return false;
@@ -479,27 +1065,59 @@
         }
         return true;
       });
+
       document.getElementById("venue-count").textContent = `${list.length} locali`;
-      const grid = document.getElementById("venues-grid");
-      grid.innerHTML = list.map(v => {
-        const tagsHtml = v.tags.map(t => `<span class="tag tag-${esc(t)}">#${esc(t)}</span>`).join("");
+      document.getElementById("venues-grid").innerHTML = list.map(v => {
+        const primary = v.tags[0] || "cultura";
+        const stripe = GENRE_COLORS[primary] || "var(--accent)";
+        const isArci = v.tipo.toLowerCase().includes("arci");
+        const tagsHtml = v.tags.map(t => `<span class="tag tag-${esc(t)}">#${esc(t)}</span>`).join("")
+          + (isArci ? `<span class="tag tag-arci">Tessera ARCI</span>` : "");
         const linkHtml = v.sito && v.sito.startsWith("http")
-          ? `<a class="btn" href="${esc(v.sito.split(" ")[0])}" target="_blank" rel="noreferrer">Apri sito ↗</a>`
-          : "";
+          ? `<a class="btn" href="${esc(v.sito.split(" ")[0])}" target="_blank" rel="noreferrer">Apri sito ↗</a>` : "";
         const cleanNote = v.note.replace(/\*/g, "");
+        const val = (cleanNote === "(da compilare)" || cleanNote === "(da compilare dopo la prima visita)") ? "" : cleanNote;
         return `
-          <div class="card">
+          <div class="venue-card">
+            <div class="venue-stripe" style="background:${stripe}"></div>
             <div class="tags">${tagsHtml}</div>
             <h3>${esc(v.name)}</h3>
-            <div class="meta">${esc(v.zona)} · ${esc(v.tipo)}</div>
+            <div class="meta">${esc(v.zona)} · ${esc(v.tipo.replace(/\(richiede tessera ARCI\)/gi, "").trim())}</div>
             <div class="body-text">${esc(v.offre)}</div>
             ${linkHtml ? `<div>${linkHtml}</div>` : ""}
             <div class="note-box">
-              <input type="text" id="note-${esc(v.id)}" value="${esc(cleanNote === '(da compilare)' || cleanNote === '(da compilare dopo la prima visita)' ? '' : cleanNote)}" placeholder="Aggiungi nota personale..." />
+              <input type="text" id="note-${esc(v.id)}" value="${esc(val)}" placeholder="Aggiungi nota personale..." />
               <button class="btn" onclick="saveVenueNote('${esc(v.id)}', this)">Salva</button>
             </div>
           </div>`;
       }).join("");
+    }
+
+    function renderSourcesAndPrefs() {
+      const pills = [];
+      for (const line of STATE.fonti_md.split("\n")) {
+        const m = line.match(/\*\*([^*]+):\*\*\s*(https?:\/\/\S+)/);
+        if (m) pills.push(`<a class="source-pill" href="${esc(m[2])}" target="_blank" rel="noreferrer">${esc(m[1])} ↗</a>`);
+      }
+      document.getElementById("fonti-pills").innerHTML = pills.join("") || `<span class="meta">Nessuna fonte.</span>`;
+
+      document.getElementById("raw-list").innerHTML = STATE.raw_files
+        .map(f => `<div class="raw-item"><span>${esc(f.name)}</span><span class="meta">${f.size_kb} KB · ${f.modified}</span></div>`)
+        .join("") || `<span class="meta">Nessun file in raw/</span>`;
+
+      const prefLines = STATE.preferenze_md.split("\n")
+        .filter(l => l.startsWith("- "))
+        .map(l => `<div style="margin-bottom:7px">${formatInline(l.slice(2))}</div>`)
+        .join("");
+      document.getElementById("pref-list").innerHTML = prefLines;
+
+      const logLines = STATE.log_md.split("\n")
+        .filter(l => l.startsWith("- **"))
+        .reverse()
+        .slice(0, 8)
+        .map(l => `<div class="raw-item"><span>${formatInline(l.slice(2))}</span></div>`)
+        .join("");
+      document.getElementById("log-list").innerHTML = logLines;
     }
 
     async function saveVenueNote(id, btn) {
@@ -514,14 +1132,25 @@
       setTimeout(() => (btn.textContent = "Salva"), 1500);
     }
 
-    function appendMsg(role, text) {
+    function appendMsg(role, text, imgDataUrl = "") {
       const log = document.getElementById("chat-log");
       const div = document.createElement("div");
       div.className = "msg " + role;
       div.textContent = text;
+      if (imgDataUrl) {
+        const img = document.createElement("img");
+        img.src = imgDataUrl;
+        img.className = "flyer-preview";
+        div.appendChild(img);
+      }
       log.appendChild(div);
       log.scrollTop = log.scrollHeight;
       return div;
+    }
+
+    function quickAsk(text) {
+      document.getElementById("chat-text").value = text;
+      sendChat(new Event("submit"));
     }
 
     async function sendChat(e) {
@@ -540,7 +1169,7 @@
         });
         const data = await res.json();
         pending.textContent = data.reply || data.error || "Errore sconosciuto.";
-      } catch (err) {
+      } catch {
         pending.textContent = "Errore di connessione al server locale.";
       }
     }
@@ -573,13 +1202,13 @@
       }
     }
 
-    document.getElementById("flyer-input").addEventListener("change", async (e) => {
+    document.getElementById("flyer-input").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      appendMsg("user", `📷 Caricato flyer: ${file.name}`);
-      const pending = appendMsg("bot", "Salvo e analizzo la locandina...");
       const reader = new FileReader();
       reader.onload = async () => {
+        appendMsg("user", `📷 Flyer caricato: ${file.name}`, reader.result);
+        const pending = appendMsg("bot", "Salvo e leggo la locandina...");
         try {
           const res = await fetch("/api/flyer", {
             method: "POST",
@@ -619,20 +1248,553 @@
       STATE = await res.json();
       renderBulletin();
       renderVenues();
-      document.getElementById("pref-doc").textContent = cleanLinks(STATE.preferenze_md);
-      document.getElementById("fonti-doc").textContent = cleanLinks(STATE.fonti_md);
-      document.getElementById("log-doc").textContent = STATE.log_md;
-      document.getElementById("raw-list").innerHTML = STATE.raw_files
-        .map(f => `<div>• <strong>${esc(f.name)}</strong> <span class="meta">(${f.size_kb} KB · ${f.modified})</span></div>`)
-        .join("") || "<span class='meta'>Nessun file in raw/</span>";
+      renderSourcesAndPrefs();
+      if (document.getElementById("view-mappa").classList.contains("active")) renderMapPins();
       document.getElementById("ai-status").textContent = STATE.ai_enabled
-        ? "Chat AI attiva (Gemini)"
-        : "Modalità sola lettura: aggiungi GEMINI_API_KEY in ~/.gemini/config/roma-telegram.env";
+        ? "● Chat AI attiva (Gemini)"
+        : "○ Sola lettura: aggiungi GEMINI_API_KEY in ~/.gemini/config/roma-telegram.env";
     }
 
+    const ZONE_VIEWS = {
+      roma: { center: [12.505, 41.893], zoom: 12.6, pitch: 28, vb: [0, 0, 1200, 840] },
+      trastevere: { center: [12.4705, 41.8885], zoom: 14.8, pitch: 35, vb: [40, 295, 430, 300] },
+      "san-lorenzo": { center: [12.514, 41.8985], zoom: 15.0, pitch: 35, vb: [460, 195, 420, 295] },
+      pigneto: { center: [12.526, 41.888], zoom: 14.8, pitch: 35, vb: [570, 285, 420, 295] },
+      ostiense: { center: [12.484, 41.866], zoom: 14.4, pitch: 35, vb: [140, 470, 520, 340] },
+      centocelle: { center: [12.553, 41.891], zoom: 14.2, pitch: 35, vb: [730, 250, 460, 320] },
+      nomentano: { center: [12.500, 41.930], zoom: 13.8, pitch: 32, vb: [140, 15, 760, 340] }
+    };
+    let ILLUS_VB = [0, 0, 1200, 840];
+
+    function setIllusVB(vb) {
+      ILLUS_VB = [
+        Math.max(-360, Math.min(1150, vb[0])),
+        Math.max(-260, Math.min(820, vb[1])),
+        Math.max(220, Math.min(1750, vb[2])),
+        Math.max(154, Math.min(1225, vb[3]))
+      ];
+      document.getElementById("roma-illus-svg").setAttribute("viewBox", ILLUS_VB.map(n => Math.round(n)).join(" "));
+    }
+
+    function zoomIllus(factor, cx = null, cy = null) {
+      const [x, y, w, h] = ILLUS_VB;
+      const nw = Math.max(220, Math.min(1750, w * factor));
+      const nh = nw * (840 / 1200);
+      const px = cx !== null ? cx : x + w / 2;
+      const py = cy !== null ? cy : y + h / 2;
+      const nx = px - (px - x) * (nw / w);
+      const ny = py - (py - y) * (nh / h);
+      setIllusVB([nx, ny, nw, nh]);
+    }
+
+    function jumpIllusZone(key) {
+      const z = ZONE_VIEWS[key] || ZONE_VIEWS.roma;
+      setIllusVB([...z.vb]);
+    }
+
+    function projectIllus(lat, lon) {
+      const minLat = 41.852, maxLat = 41.940;
+      const minLon = 12.456, maxLon = 12.576;
+      const x = 95 + ((lon - minLon) / (maxLon - minLon)) * 1010;
+      const y = 760 - ((lat - minLat) / (maxLat - minLat)) * 680;
+      return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
+    }
+
+    function smoothPath(pts) {
+      if (pts.length < 2) return "";
+      let d = `M ${pts[0][0]} ${pts[0][1]}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[Math.max(0, i - 1)];
+        const p1 = pts[i];
+        const p2 = pts[i + 1];
+        const p3 = pts[Math.min(pts.length - 1, i + 2)];
+        const c1x = Math.round((p1[0] + (p2[0] - p0[0]) / 6) * 10) / 10;
+        const c1y = Math.round((p1[1] + (p2[1] - p0[1]) / 6) * 10) / 10;
+        const c2x = Math.round((p2[0] - (p3[0] - p1[0]) / 6) * 10) / 10;
+        const c2y = Math.round((p2[1] - (p3[1] - p1[1]) / 6) * 10) / 10;
+        d += ` C ${c1x} ${c1y}, ${c2x} ${c2y}, ${p2[0]} ${p2[1]}`;
+      }
+      return d;
+    }
+
+    function renderIllusMap(list) {
+      const svg = document.getElementById("roma-illus-svg");
+      const tiberPts = [
+        [41.970, 12.482], [41.954, 12.478], [41.941, 12.474], [41.923, 12.471],
+        [41.911, 12.469], [41.902, 12.464], [41.894, 12.470], [41.889, 12.478],
+        [41.881, 12.476], [41.869, 12.474], [41.850, 12.465], [41.824, 12.454]
+      ].map(([la, lo]) => projectIllus(la, lo));
+      const tiberD = smoothPath(tiberPts);
+
+      const road = (pts, w = 8, dashed = false) => {
+        const mapped = pts.map(([la, lo]) => projectIllus(la, lo));
+        const d = smoothPath(mapped);
+        const core = `<path d="${d}" fill="none" stroke="#c3cfc0" stroke-width="${w + 2.5}" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="${d}" fill="none" stroke="#fcfaf2" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+        if (!dashed) return core;
+        return core + `<path d="${d}" fill="none" stroke="#dcd6c4" stroke-width="1.2" stroke-dasharray="6 9" stroke-linecap="round" opacity="0.7"/>`;
+      };
+
+      const park = (la, lo, s = 1, rot = 0) => {
+        const [x, y] = projectIllus(la, lo);
+        return `<g transform="translate(${x},${y}) rotate(${rot}) scale(${s})">
+          <path d="M-42,6 C-52,-14 -30,-34 -6,-30 C10,-42 40,-34 46,-12 C58,4 44,28 20,26 C2,36 -34,30 -42,6 Z" fill="#8bb174" opacity="0.78" stroke="#5c7e49" stroke-width="1.3" stroke-dasharray="14 3 8 2"/>
+          <path d="M-26,10 C-14,22 18,22 32,8" fill="none" stroke="#6f9757" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+          <circle cx="-18" cy="-8" r="2.1" fill="#f3e69b" opacity="0.85"/>
+          <circle cx="16" cy="4" r="1.9" fill="#f2b5a7" opacity="0.85"/>
+        </g>`;
+      };
+
+      const pine = (la, lo, sc = 1) => {
+        const [x, y] = projectIllus(la, lo);
+        return `<g transform="translate(${x},${y}) scale(${sc})">
+          <ellipse cx="0" cy="1" rx="9" ry="3" fill="#9fb598" opacity="0.5"/>
+          <path d="M-1,1 Q1.5,-10 -0.5,-21" fill="none" stroke="#6b4e35" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M-17,-21 C-19,-28 -7,-32 1,-31 C11,-32 19,-26 16,-20 C9,-17 -9,-17 -17,-21 Z" fill="#4f7f47" stroke="#3b5e35" stroke-width="1.1"/>
+          <path d="M-11,-24 C-6,-28 4,-29 10,-25" fill="none" stroke="#76a869" stroke-width="2" stroke-linecap="round"/>
+        </g>`;
+      };
+
+      const cypress = (la, lo) => {
+        const [x, y] = projectIllus(la, lo);
+        return `<g transform="translate(${x},${y})">
+          <line x1="0" y1="0" x2="0" y2="-6" stroke="#6b4e35" stroke-width="2.2"/>
+          <path d="M0,-30 C6,-22 6,-9 0,-5 C-6,-9 -6,-22 0,-30 Z" fill="#486e44" stroke="#324e30" stroke-width="1"/>
+        </g>`;
+      };
+
+      const bridge = (la, lo, ang = 12) => {
+        const [x, y] = projectIllus(la, lo);
+        return `<g transform="translate(${x},${y}) rotate(${ang})">
+          <rect x="-15" y="-5" width="30" height="10" rx="2" fill="#efe3cd" stroke="#5b4a3a" stroke-width="1.2"/>
+          <line x1="-13" y1="-2" x2="13" y2="-2" stroke="#b9a58b" stroke-width="0.9"/>
+          <line x1="-13" y1="2" x2="13" y2="2" stroke="#b9a58b" stroke-width="0.9"/>
+        </g>`;
+      };
+
+      const [colX, colY] = projectIllus(41.8902, 12.4922);
+      const [trX, trY] = projectIllus(41.8895, 12.4685);
+      const [vbX, vbY] = projectIllus(41.9145, 12.4855);
+      const [gazX, gazY] = projectIllus(41.8703, 12.4759);
+      const [pirX, pirY] = projectIllus(41.8764, 12.4808);
+      const [acqX, acqY] = projectIllus(41.8815, 12.5275);
+      const [islX, islY] = projectIllus(41.8905, 12.4775);
+      const [boatX, boatY] = projectIllus(41.879, 12.4755);
+      const [spX, spY] = projectIllus(41.9022, 12.4565);
+      const [csaX, csaY] = projectIllus(41.9031, 12.4663);
+      const [panX, panY] = projectIllus(41.8986, 12.4769);
+      const [treviX, treviY] = projectIllus(41.9009, 12.4833);
+      const [pigX, pigY] = projectIllus(41.8878, 12.5238);
+
+      const zoneNames = [
+        ["Trastevere", 41.8842, 12.466],
+        ["Flaminio", 41.933, 12.476],
+        ["Nomentano", 41.933, 12.523],
+        ["San Lorenzo", 41.9035, 12.515],
+        ["Pigneto", 41.8925, 12.531],
+        ["Mandrione", 41.878, 12.533],
+        ["Ostiense", 41.867, 12.481],
+        ["Garbatella", 41.8595, 12.488],
+        ["Centocelle", 41.888, 12.563],
+        ["Testaccio", 41.876, 12.471]
+      ].map(([lbl, la, lo]) => {
+        const [zx, zy] = projectIllus(la, lo);
+        return `<text x="${zx}" y="${zy}" text-anchor="middle" font-family="Georgia, 'Palatino Linotype', serif" font-style="italic" font-size="12.5" font-weight="700" letter-spacing="0.8" fill="#465249" stroke="#ebf1e8" stroke-width="4" paint-order="stroke">${lbl}</text>`;
+      }).join("");
+
+      const iconMap = { jam: "🎸", standup: "🎤", jazz: "🎷", elettronica: "⚡", indie: "🎵", cultura: "🎭" };
+      const placed = [];
+      const pins = list.map((v, idx) => {
+        let [vx, vy] = projectIllus(v.lat, v.lon);
+        for (const prev of placed) {
+          if (Math.hypot(vx - prev[0], vy - prev[1]) < 22) {
+            const ang = (idx * 2.15) % (Math.PI * 2);
+            vx += Math.cos(ang) * 18;
+            vy += Math.sin(ang) * 15;
+          }
+        }
+        placed.push([vx, vy]);
+        const primary = v.tags[0] || "cultura";
+        const color = GENRE_HEX[primary] || "#e07a5f";
+        const ico = iconMap[primary] || "📍";
+        const shortName = v.name.replace("CSOA ", "").slice(0, 17);
+        return `<g class="illus-pin" onclick="openIllusPopup('${esc(v.id)}', event)">
+          <ellipse cx="${vx + 1}" cy="${vy + 11.5}" rx="8" ry="3" fill="#5e705c" opacity="0.32"/>
+          <circle cx="${vx}" cy="${vy}" r="11.8" fill="${color}" stroke="#504438" stroke-width="2.2"/>
+          <circle cx="${vx}" cy="${vy}" r="9.8" fill="none" stroke="#fff9ee" stroke-width="1.5"/>
+          <text x="${vx}" y="${vy + 4}" text-anchor="middle" font-size="10.8" pointer-events="none">${ico}</text>
+          <text x="${vx}" y="${vy + 23}" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" font-weight="700" fill="#2c2a26" stroke="#f5f7f0" stroke-width="3.6" paint-order="stroke">${esc(shortName)}</text>
+        </g>`;
+      }).join("");
+
+      svg.innerHTML = `
+        <defs>
+          <filter id="sketch" x="-8%" y="-8%" width="116%" height="116%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="3" seed="7" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </defs>
+
+        <!-- Infinite sage-green watercolor backdrop -->
+        <rect x="-3000" y="-3000" width="7200" height="7200" fill="#d7e2d5"/>
+
+        <g id="illus-art" filter="url(#sketch)">
+          <!-- Soft watercolor terrain washes beyond viewport -->
+          <ellipse cx="180" cy="140" rx="340" ry="220" fill="#e1eadf" opacity="0.65"/>
+          <ellipse cx="960" cy="180" rx="360" ry="240" fill="#ccdac9" opacity="0.55"/>
+          <ellipse cx="640" cy="520" rx="440" ry="260" fill="#e0e9dd" opacity="0.52"/>
+          <ellipse cx="150" cy="700" rx="330" ry="230" fill="#cad8c7" opacity="0.5"/>
+          <ellipse cx="1090" cy="740" rx="350" ry="250" fill="#d0ded0" opacity="0.58"/>
+          <ellipse cx="-220" cy="380" rx="280" ry="300" fill="#cddbca" opacity="0.45"/>
+          <ellipse cx="1420" cy="400" rx="290" ry="310" fill="#dfeadc" opacity="0.45"/>
+
+          <!-- Organic sketchy parks & hills -->
+          ${park(41.915, 12.486, 1.35, -10)}
+          ${park(41.886, 12.458, 1.05, 16)}
+          ${park(41.930, 12.506, 1.15, -6)}
+          ${park(41.898, 12.540, 0.9, 12)}
+          ${park(41.860, 12.496, 1.05, -14)}
+          ${park(41.884, 12.487, 0.88, 18)}
+          ${park(41.852, 12.525, 1.15, 8)}
+          ${park(41.946, 12.490, 1.25, -15)}
+          ${park(41.895, 12.435, 1.2, 10)}
+          ${park(41.885, 12.588, 1.25, -8)}
+
+          <!-- Organic curved white street network extending past borders -->
+          ${road([[41.964, 12.486], [41.936, 12.476], [41.918, 12.494], [41.901, 12.502], [41.890, 12.492], [41.874, 12.481], [41.855, 12.486], [41.825, 12.495]], 9, true)}
+          ${road([[41.894, 12.426], [41.890, 12.456], [41.890, 12.478], [41.890, 12.492], [41.895, 12.515], [41.894, 12.548], [41.888, 12.572], [41.884, 12.612]], 9, true)}
+          ${road([[41.962, 12.536], [41.935, 12.524], [41.912, 12.516], [41.900, 12.514], [41.889, 12.526], [41.876, 12.534], [41.842, 12.556]], 8)}
+          ${road([[41.892, 12.467], [41.874, 12.468], [41.858, 12.482], [41.832, 12.474]], 7)}
+          ${road([[41.905, 12.482], [41.916, 12.532], [41.901, 12.562], [41.910, 12.608]], 6.5)}
+          ${road([[41.870, 12.476], [41.863, 12.516], [41.881, 12.527], [41.872, 12.585]], 6.5)}
+          ${road([[41.912, 12.435], [41.904, 12.467], [41.899, 12.482], [41.890, 12.492]], 6.5)}
+
+          <!-- Tiber River, ripples, island, bridges & boat -->
+          <path d="${tiberD}" fill="none" stroke="#89a599" stroke-width="29" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+          <path d="${tiberD}" fill="none" stroke="#4c8e9e" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="${tiberD}" fill="none" stroke="#7dc0ce" stroke-width="4" stroke-dasharray="16 24" stroke-linecap="round" opacity="0.65"/>
+          ${bridge(41.934, 12.472, 8)}
+          ${bridge(41.902, 12.466, -12)}
+          ${bridge(41.8925, 12.4705, 28)}
+          ${bridge(41.872, 12.4745, -6)}
+          <ellipse cx="${islX}" cy="${islY}" rx="15" ry="7.5" fill="#e6d6b8" stroke="#5b4a3a" stroke-width="1.3"/>
+          <g transform="translate(${boatX},${boatY}) rotate(-10)">
+            <path d="M-12,2 L12,2 L8,8 L-8,8 Z" fill="#fffaf0" stroke="#3f545c" stroke-width="1.3"/>
+            <rect x="-4" y="-3.5" width="8" height="5.5" rx="1" fill="#e07a5f" stroke="#3f545c" stroke-width="1"/>
+          </g>
+
+          <!-- Hand-sketched Roman Pines & Cypresses -->
+          ${pine(41.918, 12.464, 1.05)} ${pine(41.926, 12.512, 0.95)} ${pine(41.908, 12.483, 1.1)}
+          ${pine(41.884, 12.460, 1.05)} ${pine(41.868, 12.502, 1.0)} ${pine(41.896, 12.553, 0.95)}
+          ${pine(41.858, 12.515, 1.05)} ${pine(41.876, 12.548, 0.95)} ${pine(41.944, 12.502, 1)}
+          ${pine(41.902, 12.444, 1.05)} ${pine(41.842, 12.470, 1)} ${pine(41.888, 12.592, 1)}
+          ${cypress(41.877, 12.484)} ${cypress(41.875, 12.485)} ${cypress(41.864, 12.492)}
+          ${cypress(41.905, 12.453)} ${cypress(41.880, 12.523)}
+
+          <!-- Hand-Drawn Illustrated Landmarks -->
+          <!-- Cupolone / San Pietro -->
+          <g transform="translate(${spX - 10},${spY - 8})">
+            <rect x="-24" y="-6" width="48" height="14" fill="#efe3cd" stroke="#5b4a3a" stroke-width="1.3"/>
+            <path d="M-15,-6 C-15,-28 15,-28 15,-6 Z" fill="#dfd2bc" stroke="#5b4a3a" stroke-width="1.3"/>
+            <rect x="-3" y="-33" width="6" height="7" fill="#efe3cd" stroke="#5b4a3a" stroke-width="1.1"/>
+            <line x1="0" y1="-33" x2="0" y2="-38" stroke="#5b4a3a" stroke-width="1.2"/>
+          </g>
+          <!-- Castel Sant'Angelo -->
+          <g transform="translate(${csaX},${csaY})">
+            <rect x="-15" y="-12" width="30" height="16" rx="2" fill="#dec8ab" stroke="#5b4a3a" stroke-width="1.2"/>
+            <rect x="-9" y="-20" width="18" height="8" fill="#eadbc4" stroke="#5b4a3a" stroke-width="1.1"/>
+            <line x1="0" y1="-20" x2="0" y2="-26" stroke="#5b4a3a" stroke-width="1.2"/>
+          </g>
+          <!-- Villa Borghese + Laghetto -->
+          <g transform="translate(${vbX},${vbY})">
+            <ellipse cx="18" cy="14" rx="20" ry="9" fill="#639fb0" stroke="#4f6c56" stroke-width="1"/>
+            <rect x="-24" y="-14" width="42" height="20" fill="#f2eadb" stroke="#5b4a3a" stroke-width="1.3"/>
+            <polygon points="-14,-14 0,-23 14,-14" fill="#d9c3a5" stroke="#5b4a3a" stroke-width="1.2"/>
+            <line x1="-10" y1="-14" x2="-10" y2="6" stroke="#8b745d" stroke-width="1"/>
+            <line x1="0" y1="-14" x2="0" y2="6" stroke="#8b745d" stroke-width="1"/>
+            <line x1="10" y1="-14" x2="10" y2="6" stroke="#8b745d" stroke-width="1"/>
+          </g>
+          <!-- Pantheon -->
+          <g transform="translate(${panX},${panY})">
+            <path d="M-15,-4 C-15,-18 15,-18 15,-4 Z" fill="#d7c2a3" stroke="#5b4a3a" stroke-width="1.2"/>
+            <rect x="-17" y="-4" width="34" height="14" fill="#efe4d0" stroke="#5b4a3a" stroke-width="1.2"/>
+            <polygon points="-18,-4 0,-15 18,-4" fill="#e4d2b4" stroke="#5b4a3a" stroke-width="1.2"/>
+          </g>
+          <!-- Fontana di Trevi -->
+          <g transform="translate(${treviX + 4},${treviY})">
+            <rect x="-16" y="-12" width="32" height="14" fill="#f0e8da" stroke="#5b4a3a" stroke-width="1.1"/>
+            <ellipse cx="0" cy="5" rx="18" ry="6" fill="#70b5c7" stroke="#5b4a3a" stroke-width="1.1"/>
+          </g>
+          <!-- Colosseo -->
+          <g transform="translate(${colX},${colY})">
+            <ellipse cx="0" cy="9" rx="33" ry="12" fill="#ccb08c" stroke="#5b4a3a" stroke-width="1.5"/>
+            <path d="M-31,7 L-27,-16 L12,-16 L24,-7 L29,7 Z" fill="#e7d9c2" stroke="#5b4a3a" stroke-width="1.4"/>
+            <path d="M-28,-5 L26,-5" stroke="#5b4a3a" stroke-width="1.1"/>
+            <rect x="-20" y="-2" width="6.5" height="9" rx="3.2" fill="#685440"/>
+            <rect x="-7" y="-2" width="6.5" height="9" rx="3.2" fill="#685440"/>
+            <rect x="6" y="-2" width="6.5" height="9" rx="3.2" fill="#685440"/>
+            <rect x="18" y="-2" width="5.5" height="9" rx="2.7" fill="#685440"/>
+            <rect x="-18" y="-13" width="5" height="6" rx="2.5" fill="#685440"/>
+            <rect x="-5" y="-13" width="5" height="6" rx="2.5" fill="#685440"/>
+            <text x="0" y="29" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="9" font-weight="700" fill="#54483c" stroke="#e5ede3" stroke-width="2.8" paint-order="stroke">Colosseo</text>
+          </g>
+          <!-- Santa Maria in Trastevere + Pizza & Vino -->
+          <g transform="translate(${trX - 18},${trY + 18})">
+            <rect x="-18" y="-14" width="26" height="22" fill="#ede0ca" stroke="#5b4a3a" stroke-width="1.3"/>
+            <polygon points="-20,-14 -5,-26 10,-14" fill="#d9876c" stroke="#5b4a3a" stroke-width="1.3"/>
+            <rect x="8" y="-28" width="10" height="36" fill="#dfd0b8" stroke="#5b4a3a" stroke-width="1.3"/>
+            <polygon points="7,-28 13,-35 19,-28" fill="#d9876c" stroke="#5b4a3a" stroke-width="1.2"/>
+            <!-- Wine & Pizza vignette -->
+            <g transform="translate(-26,18)">
+              <rect x="-3" y="-10" width="6" height="12" rx="2" fill="#466843" stroke="#3b3127" stroke-width="1"/>
+              <rect x="-1.5" y="-15" width="3" height="5" fill="#466843"/>
+              <circle cx="9" cy="-1" r="6" fill="#eec07b" stroke="#8b5a2b" stroke-width="1.1"/>
+              <circle cx="7" cy="-2" r="1.4" fill="#d15443"/>
+              <circle cx="11" cy="0" r="1.3" fill="#d15443"/>
+            </g>
+          </g>
+          <!-- Piramide Cestia -->
+          <g transform="translate(${pirX + 14},${pirY - 4})">
+            <polygon points="-15,10 0,-18 15,10" fill="#f5efe2" stroke="#5b4a3a" stroke-width="1.3"/>
+            <line x1="0" y1="-18" x2="5" y2="10" stroke="#cbbba2" stroke-width="1.1"/>
+          </g>
+          <!-- Gazometro Ostiense -->
+          <g transform="translate(${gazX - 18},${gazY})">
+            <rect x="-12" y="-19" width="24" height="25" fill="none" stroke="#c76049" stroke-width="2.1"/>
+            <line x1="-12" y1="-7" x2="12" y2="-7" stroke="#c76049" stroke-width="1.4"/>
+            <line x1="0" y1="-19" x2="0" y2="6" stroke="#c76049" stroke-width="1.4"/>
+            <line x1="-12" y1="-19" x2="12" y2="6" stroke="#c76049" stroke-width="0.9" opacity="0.65"/>
+            <line x1="12" y1="-19" x2="-12" y2="6" stroke="#c76049" stroke-width="0.9" opacity="0.65"/>
+          </g>
+          <!-- Acquedotto Felice / Mandrione -->
+          <g transform="translate(${acqX},${acqY + 18})">
+            <rect x="-28" y="-12" width="56" height="16" fill="#dfd0b8" stroke="#5b4a3a" stroke-width="1.3"/>
+            <path d="M-20,4 A6,7 0 0,1 -8,4 M-5,4 A6,7 0 0,1 7,4 M10,4 A6,7 0 0,1 22,4" fill="#d7e2d5" stroke="#5b4a3a" stroke-width="1.2"/>
+          </g>
+          <!-- Pigneto vinyl / music note doodle -->
+          <g transform="translate(${pigX + 24},${pigY + 24})">
+            <circle cx="0" cy="0" r="8" fill="#2c2d35" stroke="#5b4a3a" stroke-width="1"/>
+            <circle cx="0" cy="0" r="2.6" fill="#e07a5f"/>
+          </g>
+
+          <!-- Cute hand-drawn Fiat 500 & Red Vespa -->
+          <g transform="translate(${projectIllus(41.898, 12.473)[0]},${projectIllus(41.898, 12.473)[1]}) rotate(16)">
+            <rect x="-9" y="-5" width="18" height="9" rx="4.5" fill="#e8c252" stroke="#473c22" stroke-width="1.2"/>
+            <rect x="-5" y="-8" width="9" height="4" rx="2" fill="#f3d87a" stroke="#473c22" stroke-width="1"/>
+            <circle cx="-5" cy="4" r="2.5" fill="#2b2b2b"/>
+            <circle cx="5" cy="4" r="2.5" fill="#2b2b2b"/>
+          </g>
+          <g transform="translate(${projectIllus(41.893, 12.505)[0]},${projectIllus(41.893, 12.505)[1]})">
+            <rect x="-7" y="-4" width="14" height="7" rx="3.5" fill="#d96459" stroke="#472622" stroke-width="1.2"/>
+            <circle cx="-4" cy="4" r="2.4" fill="#2b2b2b"/>
+            <circle cx="4" cy="4" r="2.4" fill="#2b2b2b"/>
+          </g>
+
+          <!-- Subtle compass rose doodle -->
+          <g transform="translate(88, 760)" opacity="0.55">
+            <circle cx="0" cy="0" r="18" fill="none" stroke="#4a584e" stroke-width="1.1" stroke-dasharray="3 3"/>
+            <polygon points="0,-16 3,-3 0,-6 -3,-3" fill="#c76049"/>
+            <polygon points="0,16 3,3 0,6 -3,3" fill="#4a584e"/>
+            <text x="0" y="-20" text-anchor="middle" font-family="Georgia, serif" font-size="9" font-weight="700" fill="#4a584e">N</text>
+          </g>
+        </g>
+
+        <!-- Zone Labels -->
+        ${zoneNames}
+
+        <!-- 38 Interactive Venue Pins -->
+        ${pins}
+      `;
+    }
+
+    function openIllusPopup(id, ev) {
+      if (ev) ev.stopPropagation();
+      const v = STATE.venues.find(x => x.id === id);
+      if (!v) return;
+      const box = document.getElementById("illus-popup");
+      const isArci = v.tipo.toLowerCase().includes("arci");
+      const badges = v.tags.map(t => `<span class="tag tag-${esc(t)}">#${esc(t)}</span>`).join(" ")
+        + (isArci ? ` <span class="tag tag-arci">ARCI</span>` : "");
+      const siteLink = v.sito && v.sito.startsWith("http")
+        ? `<div style="margin-top:8px"><a class="btn" href="${esc(v.sito.split(" ")[0])}" target="_blank" rel="noreferrer">Apri sito ufficiale ↗</a></div>`
+        : "";
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>${badges}</div>
+          <button class="btn" style="padding:3px 8px" onclick="document.getElementById('illus-popup').style.display='none'">✕</button>
+        </div>
+        <h4>${esc(v.name)}</h4>
+        <div class="meta">${esc(v.zona)}</div>
+        <div style="margin-top:6px;color:#141414">${esc(v.offre)}</div>
+        ${siteLink}
+      `;
+      box.style.display = "block";
+    }
+
+    // Trackpad wheel zoom & drag pan on illustrated map
+    (function setupIllusPanZoom() {
+      const wrap = document.getElementById("roma-illus-wrap");
+      const svg = document.getElementById("roma-illus-svg");
+      let dragging = false, startX = 0, startY = 0, startVB = null;
+
+      wrap.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const rect = svg.getBoundingClientRect();
+        const fx = (e.clientX - rect.left) / rect.width;
+        const fy = (e.clientY - rect.top) / rect.height;
+        const cx = ILLUS_VB[0] + fx * ILLUS_VB[2];
+        const cy = ILLUS_VB[1] + fy * ILLUS_VB[3];
+        const factor = e.deltaY > 0 ? 1.12 : 0.89;
+        zoomIllus(factor, cx, cy);
+      }, { passive: false });
+
+      wrap.addEventListener("pointerdown", (e) => {
+        if (e.target.closest(".illus-pin, .illus-controls, .illus-popup")) return;
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        startVB = [...ILLUS_VB];
+        wrap.setPointerCapture(e.pointerId);
+      });
+      wrap.addEventListener("pointermove", (e) => {
+        if (!dragging || !startVB) return;
+        const rect = svg.getBoundingClientRect();
+        const dx = ((e.clientX - startX) / rect.width) * startVB[2];
+        const dy = ((e.clientY - startY) / rect.height) * startVB[3];
+        setIllusVB([startVB[0] - dx, startVB[1] - dy, startVB[2], startVB[3]]);
+      });
+      wrap.addEventListener("pointerup", () => { dragging = false; });
+      wrap.addEventListener("pointercancel", () => { dragging = false; });
+    })();
+
+    function initOrRefreshMap() {
+      const mode = document.getElementById("map-style-select").value;
+      const illusWrap = document.getElementById("roma-illus-wrap");
+      const realMap = document.getElementById("roma-map");
+      if (mode === "illus") {
+        illusWrap.style.display = "block";
+        realMap.style.display = "none";
+        renderMapPins();
+        return;
+      }
+      illusWrap.style.display = "none";
+      realMap.style.display = "block";
+      if (typeof maplibregl === "undefined") {
+        realMap.innerHTML = "<p class='meta' style='padding:24px'>Mappa non disponibile offline (richiede connessione internet).</p>";
+        return;
+      }
+      if (!ROMA_MAP) {
+        ROMA_MAP = new maplibregl.Map({
+          container: "roma-map",
+          style: mode,
+          center: ZONE_VIEWS.roma.center,
+          zoom: ZONE_VIEWS.roma.zoom,
+          pitch: ZONE_VIEWS.roma.pitch
+        });
+        ROMA_MAP.addControl(new maplibregl.NavigationControl(), "top-right");
+      } else {
+        ROMA_MAP.setStyle(mode);
+      }
+      setTimeout(() => {
+        ROMA_MAP.resize();
+        renderMapPins();
+      }, 60);
+    }
+
+    function renderMapPins() {
+      const mode = document.getElementById("map-style-select").value;
+      const arci = document.getElementById("map-arci-filter").value;
+      const list = STATE.venues.filter(v => {
+        if (!v.lat || !v.lon) return false;
+        if (MAP_GENRE && !v.tags.includes(MAP_GENRE)) return false;
+        const isArci = v.tipo.toLowerCase().includes("arci");
+        if (arci === "arci" && !isArci) return false;
+        if (arci === "no-arci" && isArci) return false;
+        return true;
+      });
+      document.getElementById("map-count").textContent = `${list.length} locali sulla mappa`;
+
+      if (mode === "illus") {
+        renderIllusMap(list);
+        return;
+      }
+      if (!ROMA_MAP) return;
+      MAP_MARKERS.forEach(m => m.remove());
+      MAP_MARKERS = [];
+
+      const iconMap = { jam: "🎸", standup: "🎤", jazz: "🎷", elettronica: "⚡", indie: "🎵", cultura: "🎭" };
+      for (const v of list) {
+        const primary = v.tags[0] || "cultura";
+        const color = GENRE_HEX[primary] || "#e07a5f";
+        const isArci = v.tipo.toLowerCase().includes("arci");
+
+        const wrap = document.createElement("div");
+        wrap.className = "venue-pin-wrap";
+        const pin = document.createElement("div");
+        pin.className = "venue-pin";
+        pin.style.background = color;
+        pin.style.boxShadow = `0 3px 12px ${color}aa`;
+        pin.textContent = iconMap[primary] || "📍";
+        const lbl = document.createElement("div");
+        lbl.className = "venue-pin-label";
+        lbl.textContent = v.name.replace("CSOA ", "");
+        wrap.appendChild(pin);
+        wrap.appendChild(lbl);
+
+        const siteLink = v.sito && v.sito.startsWith("http")
+          ? `<div style="margin-top:8px"><a href="${esc(v.sito.split(" ")[0])}" target="_blank" rel="noreferrer">Apri sito ufficiale ↗</a></div>`
+          : "";
+        const badges = v.tags.map(t => `<span class="tag tag-${esc(t)}">#${esc(t)}</span>`).join(" ")
+          + (isArci ? ` <span class="tag tag-arci">ARCI</span>` : "");
+
+        const popup = new maplibregl.Popup({ offset: 18 }).setHTML(`
+          <div>${badges}</div>
+          <h4 style="margin-top:6px">${esc(v.name)}</h4>
+          <div class="meta">${esc(v.zona)}</div>
+          <div style="margin-top:6px">${esc(v.offre)}</div>
+          ${siteLink}
+        `);
+
+        const marker = new maplibregl.Marker({ element: wrap, anchor: "center" })
+          .setLngLat([v.lon, v.lat])
+          .setPopup(popup)
+          .addTo(ROMA_MAP);
+        MAP_MARKERS.push(marker);
+      }
+    }
+
+    document.getElementById("map-style-select").addEventListener("change", initOrRefreshMap);
+    document.getElementById("map-zone-jump").addEventListener("change", (e) => {
+      const mode = document.getElementById("map-style-select").value;
+      if (mode === "illus") {
+        jumpIllusZone(e.target.value);
+        return;
+      }
+      const target = ZONE_VIEWS[e.target.value];
+      if (ROMA_MAP && target) ROMA_MAP.flyTo(target);
+    });
+    document.getElementById("map-arci-filter").addEventListener("change", renderMapPins);
+    document.querySelectorAll("#map-genre-chips .chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#map-genre-chips .chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        MAP_GENRE = chip.dataset.genre;
+        renderMapPins();
+      });
+    });
+
     document.getElementById("bulletin-filter").addEventListener("input", renderBulletin);
+    document.querySelectorAll("#bulletin-quick .chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#bulletin-quick .chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        document.getElementById("bulletin-filter").value = chip.dataset.q;
+        renderBulletin();
+      });
+    });
     document.getElementById("venue-search").addEventListener("input", renderVenues);
     document.getElementById("zone-filter").addEventListener("change", renderVenues);
+    document.getElementById("arci-filter").addEventListener("change", renderVenues);
     document.querySelectorAll("#genre-chips .chip").forEach(chip => {
       chip.addEventListener("click", () => {
         document.querySelectorAll("#genre-chips .chip").forEach(c => c.classList.remove("active"));

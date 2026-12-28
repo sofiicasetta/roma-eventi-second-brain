@@ -1,3 +1,11 @@
+---
+zona: "Pigneto / Mandrione"
+arci: false
+visitato: false
+voto: ""
+lat: 41.887296
+lon: 12.522785
+---
 # Rhizome
 
 #elettronica #cultura

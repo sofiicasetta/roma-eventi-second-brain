@@ -1,3 +1,11 @@
+---
+zona: "San Lorenzo"
+arci: false
+visitato: false
+voto: ""
+lat: 41.899846
+lon: 12.518463
+---
 # Esc Atelier Autogestito
 
 #cultura #indie

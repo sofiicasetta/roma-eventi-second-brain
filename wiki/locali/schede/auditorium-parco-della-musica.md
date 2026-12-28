@@ -1,3 +1,11 @@
+---
+zona: "Flaminio"
+arci: false
+visitato: false
+voto: ""
+lat: 41.929193
+lon: 12.475128
+---
 # Auditorium Parco della Musica
 
 #jazz #cultura

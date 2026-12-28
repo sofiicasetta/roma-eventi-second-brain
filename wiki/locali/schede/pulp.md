@@ -1,3 +1,11 @@
+---
+zona: "Garbatella"
+arci: false
+visitato: false
+voto: ""
+lat: 41.86208
+lon: 12.490261
+---
 # Pulp
 
 #jam

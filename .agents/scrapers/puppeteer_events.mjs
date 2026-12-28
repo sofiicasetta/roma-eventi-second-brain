@@ -7,7 +7,7 @@ import puppeteer from "puppeteer";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUT_PATH = path.resolve(__dirname, "../../raw/web_puppeteer.md");
-const MAX_CHARS_PER_SITE = 3500;
+const MAX_CHARS_PER_SITE = 2800;
 
 const TARGETS = [
   { label: "Zero.eu Roma", url: "https://zero.eu/it/roma/eventi/" },
@@ -15,6 +15,8 @@ const TARGETS = [
   { label: "Resident Advisor Roma", url: "https://ra.co/events/it/rome" },
   { label: "Eventbrite Roma", url: "https://www.eventbrite.it/d/italy--roma/events/" }
 ];
+
+const NOISE_RE = /(cookie|informativa|privacy|termini e condizioni|acconsenti|log in|sign up|get the app|cerca eventi|autocomplete|chiedi all'ia|salva questo evento|condividi questo evento|allow all)/i;
 
 function findHeadlessShell() {
   const base = path.join(os.homedir(), ".cache", "puppeteer", "chrome-headless-shell");
@@ -43,12 +45,18 @@ async function main() {
       try {
         await page.goto(target.url, { waitUntil: "domcontentloaded", timeout: 25000 });
         await new Promise((r) => setTimeout(r, 3500));
-        const rawText = await page.evaluate(() => document.body?.innerText || "");
+        const rawText = await page.evaluate(() => {
+          document
+            .querySelectorAll('nav, header, footer, aside, [id*="cookie"], [class*="cookie"], [class*="consent"], [role="navigation"]')
+            .forEach((el) => el.remove());
+          const root = document.querySelector("main") || document.body;
+          return root?.innerText || "";
+        });
         const lines = [];
         const seen = new Set();
         for (const l of rawText.split("\n")) {
           const clean = l.replace(/\s+/g, " ").trim();
-          if (clean.length < 3 || seen.has(clean)) continue;
+          if (clean.length < 4 || seen.has(clean) || NOISE_RE.test(clean)) continue;
           seen.add(clean);
           lines.push(clean);
         }

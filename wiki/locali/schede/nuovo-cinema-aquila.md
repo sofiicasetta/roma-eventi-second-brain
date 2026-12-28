@@ -1,3 +1,11 @@
+---
+zona: "Pigneto / Mandrione"
+arci: false
+visitato: false
+voto: ""
+lat: 41.890412
+lon: 12.525601
+---
 # Nuovo Cinema Aquila
 
 #cultura

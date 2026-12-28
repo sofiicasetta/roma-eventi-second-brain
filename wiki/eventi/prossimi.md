@@ -1,103 +1,78 @@
-# Bollettino Eventi Roma — 28 Dicembre 2026 – 4 Gennaio 2027
+# Bollettino Eventi Roma — 28 Dicembre 2026 – 6 Gennaio 2027
 
-> **Ultimo aggiornamento:** 2026-12-28 (da `raw/web_puppeteer.md`, `raw/web_scrapy.md` e fonti web pubbliche in [[../fonti|fonti.md]], filtrato secondo [[../preferenze|preferenze.md]]; Gmail non collegato).  
+> **Ultimo aggiornamento:** 2026-12-28 (aggiornato da `raw/web_scrapy.md`, `raw/web_puppeteer.md`, ricerca web e Gmail IMAP attivo).  
 > **Priorità geografica:** prima **[[../locali/trastevere|Trastevere]]** (zona base) e aree target (**[[../locali/san-lorenzo-nomentano|San Lorenzo / Nomentano]]**, **[[../locali/pigneto-mandrione|Pigneto / Mandrione]]**, **[[../locali/ostiense-garbatella|Ostiense / Garbatella / Portuense]]**, **[[../locali/portonaccio-centocelle|Portonaccio / Prenestina / Centocelle]]**), poi eventi culturali/jazz rilevanti nel resto di Roma.  
-> **Nota:** verifica sempre orari, prevendite ed eventuale necessità di **tessera ARCI** sui canali ufficiali dei singoli spazi prima di uscire.
+> **Nota:** verifica sempre orari, prevendite ed eventuale necessità di **tessera ARCI** sui canali ufficiali prima di uscire.
 
 ---
 
-## In evidenza (Top Picks di fine anno)
-* **Lun 28 dic (Stasera) — BIG STAR - Bar & Diner (Trastevere):** **Anchemeno! stand upodcast** con Carlotta Spallino e Matteo Nicoletta (DICE, €11).
-* **Lun 28 – Mer 30 dic — Fanfulla 5/a (Pigneto, tessera ARCI):** **Tre giorni di buio** (apertura dall'alba 07:37 al tramonto 16:48; Zero.eu).
-* **Lun 28 – Mer 30 dic, h 20:00 — MAGMA:** **FUBAR — Fucked Up Beyond All Recognition** (letture performative e musica; Zero.eu).
-* **Gio 31 dic (Capodanno), h 21:15 — Cinema Troisi (Trastevere):** **Capodanno al Cinema Troisi**.
-* **Gio 31 dic (Capodanno), h 23:30 — Alcazar Live (Trastevere):** **New Year's Eve Party** (House & Funk con Antonio Vicario e Ces Garçons; opzione cenone dalle 20:00).
-* **Gio 31 dic (Capodanno), h 23:00 — MONK Roma (Portonaccio, tessera ARCI):** **Capodanno al Monk** (*Musiche agitate per cuori puri* con Fabio Nirta e Cristiano Cervoni).
-* **Gio 31 dic (Capodanno), h 22:00/23:00 — Cieloterra (Portonaccio):** **Capodanno Cieloterra w/ Paul Ritch** (techno; Xceed).
-* **Ven 1 gen — Città dell'Altra Economia / Mattatoio & Musei Civici:** **Roma Capodarte 2027** (oltre 120 appuntamenti gratuiti per i 50 anni dell'Estate Romana: Valerio Lundini & i VazzaNikki, Nada, Ariete, Gemitaiz b2b Frenetik al Mattatoio; Giovanni Truppi a Palazzo Esposizioni; Casa del Jazz e musei civici aperti).
-* **Ven 1 gen, h 22:00 — Largo Venue (Prenestina):** **Avanzi – Latte Fresco il giorno dopo** (DJ set, ingresso gratuito).
+## In evidenza (Top Picks)
+* **Lun 28 dic (Stasera) — BIG STAR Bar & Diner (Trastevere/Testaccio):** *Anchemeno! stand-upodcast* con Carlotta Spallino & Matteo Nicoletta (€11 su DICE).
+* **Gio 31 dic (Capodanno) — [[../locali/schede/angelo-mai|Angelo Mai]] (Trastevere / Caracalla):** Capodanno con **Populous**, Tommy Rebel e Playgirl From Caracas (Zero.eu).
+* **Gio 31 dic (Capodanno) — [[../locali/schede/alcazar-live|Alcazar Live]] (Trastevere):** *New Year's Eve Party* (vinyl bar dalle 20:00, party house/funk dalle 23:30 con Antonio Vicario & Ces Garçons; Xceed).
+* **Gio 31 dic (Capodanno) — [[../locali/schede/monk-roma|MONK Roma]] (Portonaccio, ARCI):** *Capodanno al MONK* (h 23:00–05:30: *Sweat Drops* & *Screamadelica* tra indie, rock, hip hop, reggae; €20+dp su Xceed).
+* **Gio 31 dic (Capodanno) — [[../locali/schede/cinema-troisi|Cinema Troisi]] (Trastevere):** *Capodanno al Cinema Troisi* dalle 21:15.
+* **Mar 5 – Mer 6 gen — [[../locali/schede/monk-roma|MONK Roma]] (Portonaccio, ARCI):** *BLOCK PARTY vol. 3 - electric balera* (5 gen) e *adri + jazz band* (6 gen).
 
 ---
 
 ## Calendario giorno per giorno
 
-### Lunedì 28 Dicembre 2026 (Oggi)
-* **Trastevere (Zona Base) & Monteverde:**
-  * **BIG STAR - Bar & Diner (Trastevere):** *Anchemeno! stand upodcast* con Carlotta Spallino e Matteo Nicoletta (DICE, €11).
-  * **Cinema Troisi:** *The Dreamers* (ogni lunedì a mezzanotte), *Il canto della foresta*, *L'impero dei sensi*, *Dune - Parte tre*, *Club kid*, *Minnie & Moskowitz* (orari su `cinematroisi.it`).
-  * **Teatro Belli (Trastevere):** *Grasso è bello!* (atto unico di Dario Fo e Franca Rame con Francesca Bianco; fino a ven 1 gen, Zero.eu).
-  * **Teatro Vascello (Monteverde):** *Flavia Mastrella / Antonio Rezza* (fino a dom 3 gen, Zero.eu).
+### Lunedì 28 Dicembre 2026 (Stasera)
+* **Trastevere (Zona Base):**
+  * **[[../locali/schede/cinema-troisi|Cinema Troisi]]:** Programmazione in sala + *The Dreamers* a mezzanotte (ogni lunedì).
+  * **Teatro Belli (Trastevere):** *Grasso è bello!* (atto unico di Dario Fo e Franca Rame; fino a venerdì — Zero.eu).
+  * **Teatro Vascello (Monteverde / Trastevere):** *Flavia Mastrella / Antonio Rezza* (fino a dom 3 gen — Zero.eu).
+  * **BIG STAR Bar & Diner:** *Anchemeno! stand-upodcast* (Carlotta Spallino, Matteo Nicoletta — €11, DICE).
+* **Pigneto / San Lorenzo / Resto di Roma:**
+  * **[[../locali/schede/fanfulla-5a|Fanfulla 5/a]] (Pigneto — tessera ARCI):** *Tre giorni di buio* (apertura dall'alba h 07:37 al tramonto h 16:48; fino a mer 30 — Zero.eu).
+  * **Rhizome (Pigneto / San Lorenzo, h 19:00):** *Rhizome Month* (set, talk, live e musica in ascolto; fino a giovedì — Zero.eu).
+  * **Frissón:** *Frissón Month* (ascolti hi-fi; fino a giovedì — Zero.eu).
+  * **[[../locali/schede/auditorium-parco-della-musica|Auditorium Parco della Musica]] (h 20:00):** *Roma Gospel Festival* (Arthur Gremillion & Friends Community Choir) + *OPS!* (rassegna circo contemporaneo).
+
+### Martedì 29 Dicembre 2026
+* **Trastevere & Teatri:**
+  * **[[../locali/schede/cinema-troisi|Cinema Troisi]] / Teatro Belli / Teatro Vascello:** Proseguono le repliche serali e le proiezioni in sala.
+* **Pigneto / Resto di Roma:**
+  * **[[../locali/schede/fanfulla-5a|Fanfulla 5/a]] *(ARCI)*:** Secondo giorno di *Tre giorni di buio* (07:37–16:48).
+  * **Rhizome (h 19:00):** *Rhizome Month* (live/ascolto).
+  * **[[../locali/schede/auditorium-parco-della-musica|Auditorium Parco della Musica]]:** *Roma Gospel Festival* (Vincent Bohanan & The Victorious Army) + *"Mamma ho perso l'aereo!" in concerto*.
+
+### Mercoledì 30 Dicembre 2026
 * **Pigneto / Mandrione:**
-  * **Fanfulla 5/a (Pigneto — tessera ARCI):** *Tre giorni di buio* (h 07:37–16:48, fino a mer 30; Zero.eu).
-  * **Rhizome & Frissón (Pigneto / Mandrione):** *Rhizome Month* (h 19:00) e *Frissón Month* — set, ascolti in vinile, talk e piccoli live (fino a gio 31; Zero.eu).
-  * **Nuovo Cinema Aquila (Pigneto):** Programmazione d'essai e proiezioni in lingua originale (`cinemaaquila.it`).
+  * **[[../locali/schede/trenta-formiche|Trenta Formiche]] (Mandrione — tessera ARCI):** *Il Pero + Data.NaN* (verificare orario su `30formiche.it`; *nota: il 31 dicembre il circolo è chiuso*).
+  * **[[../locali/schede/fanfulla-5a|Fanfulla 5/a]] (Pigneto — tessera ARCI):** Chiusura *Tre giorni di buio* + serata *ACETATO by Lola Kola & Friends*.
 * **Resto di Roma:**
-  * **MAGMA (h 20:00):** *FUBAR — Fucked Up Beyond All Recognition* (letture performative e musica; fino a mer 30, Zero.eu).
-  * **Auditorium Parco della Musica (h 20:00):** *Roma Gospel Festival 2026 — Arthur Gremillion & Friends Community Choir* (Sala Petrassi) + *OPS! Rassegna di Circo contemporaneo* (Sala Sinopoli).
+  * **MAGMA (h 20:00):** *FUBAR — Fucked Up Beyond All Recognition* (letture performative e musica — Zero.eu).
 
-### Martedì 29 – Mercoledì 30 Dicembre 2026
+### Giovedì 31 Dicembre 2026 (Capodanno)
 * **Trastevere (Zona Base):**
-  * **Cinema Troisi, Teatro Belli & Teatro Vascello:** Proseguono le repliche teatrali e la programmazione serale/notturna al Troisi.
-* **Pigneto / Mandrione:**
-  * **Trenta Formiche (Mandrione — tessera ARCI):** *Il Pero + Data.NaN* (data di fine dicembre da confermare su `30formiche.it`; segnalato per mer 30 dic).
-  * **Fanfulla 5/a (Pigneto — tessera ARCI):** Proseguono i *Tre giorni di buio* (29–30 dic, orario diurno); per mer 30 segnalato *ACETATO by Lola Kola & Friends* (verificare sui canali del circolo).
-  * **Rhizome & Frissón:** Proseguono gli ascolti serali fino a gio 31 dic.
-* **Resto di Roma:**
-  * **MAGMA (h 20:00):** Prosegue *FUBAR* fino a mer 30 dic.
-  * **Auditorium Parco della Musica (Mar 29 dic):** *Roma Gospel Festival — Vincent Bohanan & The Victorious Army* + *Mamma ho perso l'aereo! in concerto* (h 16:00 e h 20:30, Sala Santa Cecilia).
+  * **[[../locali/schede/angelo-mai|Angelo Mai]] (Viale delle Terme di Caracalla):** Capodanno con **Populous**, Tommy Rebel e Playgirl From Caracas (Zero.eu).
+  * **[[../locali/schede/alcazar-live|Alcazar Live]] (Via Cardinale Merry del Val, 14):** *New Year's Eve Party* (vinyl bar dalle 20:00, party house/funk dalle 23:30; prevendite su Xceed).
+  * **[[../locali/schede/cinema-troisi|Cinema Troisi]]:** *Capodanno al Cinema Troisi* a partire dalle 21:15.
+* **Portonaccio / Prenestina / Ostiense & Resto di Roma:**
+  * **[[../locali/schede/monk-roma|MONK Roma]] (Portonaccio — tessera ARCI, h 23:00–05:30):** *Capodanno al MONK* (*Sweat Drops* & *Screamadelica* con Dj Baro, Funk Pope, Dj Stile, Fabio Luzietti, Pepe Carpitella; ~€20+dp su Xceed).
+  * **[[../locali/schede/largo-venue|Largo Venue]] (Prenestina):** *1927 - New Year's Eve* (€23 su DICE).
+  * **Rashōmon Club (Ostiense):** *SMASH NYE 2027* (€20 su DICE).
+  * **Ostello Bello Roma Colosseo (h 20:30):** *Maledetto Capodanno* (ingresso gratuito su Eventbrite / presente su DICE).
+  * **Vinificio (h 20:00):** *Capodanno al Vinificio | Dopocena* (Eventbrite).
+  * *(Nota: **[[../locali/schede/trenta-formiche|Trenta Formiche]]** è chiuso la notte di Capodanno).*
 
-### Giovedì 31 Dicembre 2026 (Capodanno / San Silvestro)
+### Venerdì 1 – Domenica 4 Gennaio 2027
 * **Trastevere (Zona Base):**
-  * **Cinema Troisi (dalle h 21:15):** **Capodanno al Cinema Troisi** (cinema e festa di San Silvestro).
-  * **Alcazar Live:** *Cenone* (h 20:00) + **New Year's Eve Party** (dalle h 23:30, DJ set House & Funk con Antonio Vicario e Ces Garçons).
-* **Portonaccio / Prenestina / Centocelle:**
-  * **MONK Roma (Portonaccio — tessera ARCI, dalle h 23:00):** **Capodanno al Monk** (*Musiche agitate per cuori puri* con Fabio Nirta e Cristiano Cervoni; opzione cenone).
-  * **Largo Venue (Prenestina):** *1927 – New Year's Eve* (cena anni '20 dalle 20:00, DJ set dalle 22:30 in Sala Main e Rumah; DICE €23).
-  * **Cieloterra (Portonaccio, dalle h 22:00/23:00):** **Capodanno Cieloterra w/ Paul Ritch** (techno; Xceed).
-  * **Borgo della Mistica (Roma Est):** **Anarchy Motel Roma** (techno con Lory D, Neel, Kudeki, Kodacci, Cosimo Damiano e altri; RA / Zero.eu).
-  * *(Nota: **Trenta Formiche** è CHIUSO a Capodanno.)*
-* **Ostiense & Resto di Roma:**
-  * **Circolo degli Illuminati (Ostiense):** *NYE 2027* — Germano Ventura (All Night Long; RA).
-  * **Rashōmon Club (Ostiense):** *SMASH NYE 2027* / *Teen Age Dream* (DICE).
-  * **TAG Culture (h 23:00):** *Black Hopera New Year's Eve* (Eventbrite).
-  * **Arsenale Cenci:** *Capodanno in Arsenale* con BR1J (RA).
-  * **Auditorium Parco della Musica:** *Edoardo Leo – Speciale Capodanno* (Sala Santa Cecilia).
+  * **[[../locali/schede/cinema-troisi|Cinema Troisi]]:** Esce *Werwulf* (dal 1/1), prosegue *L'impero dei sensi*, poi *Kiss Me, Stupid* (retrospettiva Billy Wilder, **sab 2 gen h 11:00**) e *Clerks* (retrospettiva *Beautiful Losers*, **dom 3 gen h 21:30**).
+* **Mandrione & Resto di Roma:**
+  * **[[../locali/schede/trenta-formiche|Trenta Formiche]] *(ARCI)*:** Inizio programma di gennaio (*Delphi / Tiger & Woods*, *Les Befanes*, *Pollicino*, proiezione *"Despite the Scars"*, *Lovely Bones Extreme Cinema Fest* — controllare le singole date su `30formiche.it`).
+  * **[[../locali/schede/auditorium-parco-della-musica|Auditorium Parco della Musica]] (dom 3 gen h 20:00):** *Luca Barbarossa – "Pepita Live Club"* (Teatro Studio Borgna).
 
-### Venerdì 1 Gennaio 2027 (Capodanno — Pomeriggio & Sera)
-* **Tutta Roma (Testaccio / Trastevere / Centro):**
-  * **Roma Capodarte 2027 (gratuito):** Oltre 120 appuntamenti diffusi dedicati ai 50 anni dell'Estate Romana:
-    * **Mattatoio / Città dell'Altra Economia (Testaccio, vicino Trastevere):** maratona live gratuita con *Valerio Lundini & i VazzaNikki*, *Nada*, *Ariete*, *Gemitaiz b2b Frenetik* e DJ set.
-    * **Palazzo Esposizioni:** concerto di **Giovanni Truppi**.
-    * **Casa del Jazz & Musei Civici:** appuntamenti musicali e aperture straordinarie gratuite (incluso il *Museo di Roma in Trastevere*).
-* **Prenestina / Ostiense:**
-  * **Largo Venue (Prenestina, dalle h 22:00):** *Avanzi – Latte Fresco il giorno dopo* (DJ set, **ingresso gratuito**).
-  * **Circolo degli Illuminati (Ostiense):** *Resistance: Day One* con FJAAK, Asymptote, Dynamic Forces, Murino e PrismaIT (RA).
-
-### Sabato 2 Gennaio 2027
-* **Trastevere (Zona Base):**
-  * **Cinema Troisi (h 11:00):** *Kiss Me, Stupid* (Retrospettiva Billy Wilder) + programmazione in sala (dal 1° gen anche *Werwulf*).
-  * **Alcazar Live:** *Alcazar Comedy Club in English* (h 21:00, con Filippo Spreafico e ospiti internazionali) + *Beat The 90's* (h 23:00, Ice One & Ed More).
-* **Prenestina:**
-  * **Largo Venue (Prenestina):** *Back to the Disco*.
-
-### Domenica 3 – Lunedì 4 Gennaio 2027
-* **Trastevere (Zona Base):**
-  * **Cinema Troisi (Dom 3 gen, h 21:30):** *Clerks* (Retrospettiva *Beautiful Losers*); *Lun 4 gen a mezzanotte:* *The Dreamers*.
-* **Resto di Roma:**
-  * **Auditorium Parco della Musica (Dom 3 gen, h 20:00):** *Luca Barbarossa – "Pepita Live Club"* (Teatro Studio Borgna).
-  * **Chiesa di Sant'Ignazio di Loyola (Lun 4 gen, h 21:00):** *Hodie Christus natus est!* – The Choir of the Cathedral of the Madeleine (Eventbrite).
+### Lunedì 5 – Mercoledì 6 Gennaio 2027 (Epifania)
+* **Portonaccio / Trastevere & Resto di Roma:**
+  * **[[../locali/schede/monk-roma|MONK Roma]] *(ARCI)*:** **Mar 5 gen:** *BLOCK PARTY vol. 3 - electric balera* · **Mer 6 gen:** *adri + jazz band*.
+  * **[[../locali/schede/cinema-troisi|Cinema Troisi]]:** Esce *Coward* (dal 5/1).
+  * **DICE / Live Club:** **Mar 5 gen:** *Borghetta Stile* (€11.50 su DICE) · **Mer 6 gen:** *La Tombolata della Befana con i Vazzanikki* (da €21.74 su DICE).
 
 ---
 
-## Prossimamente (Epifania & Gennaio 2027 — da tenere d'occhio)
-* **Mar 5 gen:** *Borghetta Stile* (Largo Venue / DICE) · *BLOCK PARTY vol. 3 - electric balera* @ **MONK Roma** *(ARCI)*.
-* **Mer 6 gen (Epifania):** *La Tombolata della Befana con i VazzaNikki* (DICE) · *adri + jazz band* @ **MONK Roma** *(ARCI)*.
-* **Gennaio @ Trenta Formiche *(ARCI)*:** *Delphi (Tiger & Woods)*, *Les Befanes*, *Pollicino*, proiezione *"Despite the Scars"*, *Lovely Bones Extreme Cinema Fest*.
-* **Dall'11 gen @ Cinema Troisi:** Rassegna *Tumulto e Castigo: il cinema di Rezza Mastrella*.
-
----
-
-## Nuove scoperte aggiunte al Wiki
-* **[[../locali/schede/rhizome|Rhizome]]** (Via Nuoro 10 — Pigneto/Mandrione): listening space e web radio indipendente (ascolti in vinile, talk, piccoli live).
-* **[[../locali/schede/frisson|Frissón]]** (Via Alberto da Giussano — Pigneto): listening bar hi-fi, vinili, editoria indipendente e arti visive.
-* **[[../locali/schede/nuovo-cinema-aquila|Nuovo Cinema Aquila]]** (Via L'Aquila — Pigneto): cinema d'essai in bene confiscato (aggiunto anche a `wiki/fonti.md`).
+## Da controllare al volo (jam, stand-up & last minute)
+* **Trastevere & dintorni:** controlla `zalib.it` (riapertura dopo le feste per jam e incontri) e la programmazione aggiornata dei cinema indipendenti (*Nuovo Sacher*, *Nuovo Cinema Aquila*, *Cinema Farnese*, *Cineclub Alphaville* segnalati su `zero.eu`).
+* **Fonti aggiornate:** premi **Scarica Gmail** o **Aggiorna Siti** nella scheda *Fonti & Sync* dell'app per avere sempre i nuovi dati freschi in `raw/`.

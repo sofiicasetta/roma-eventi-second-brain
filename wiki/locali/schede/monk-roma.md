@@ -1,3 +1,11 @@
+---
+zona: "Portonaccio"
+arci: true
+visitato: false
+voto: ""
+lat: 41.903625
+lon: 12.539368
+---
 # MONK Roma
 
 #indie

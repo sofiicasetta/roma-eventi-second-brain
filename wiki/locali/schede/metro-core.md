@@ -1,3 +1,11 @@
+---
+zona: "Pigneto"
+arci: true
+visitato: false
+voto: ""
+lat: 41.890984
+lon: 12.532976
+---
 # Metro Core
 
 #jazz

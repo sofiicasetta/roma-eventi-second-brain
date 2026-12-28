@@ -1,3 +1,11 @@
+---
+zona: "Pigneto"
+arci: false
+visitato: false
+voto: ""
+lat: 41.889837
+lon: 12.525471
+---
 # #On Stage al Pigneto
 
 #jam #standup

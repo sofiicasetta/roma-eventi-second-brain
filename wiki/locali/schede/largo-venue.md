@@ -1,3 +1,11 @@
+---
+zona: "Prenestina / East Roma"
+arci: false
+visitato: false
+voto: ""
+lat: 41.892775
+lon: 12.538177
+---
 # Largo Venue
 
 #indie

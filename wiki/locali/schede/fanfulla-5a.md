@@ -1,3 +1,11 @@
+---
+zona: "Pigneto"
+arci: true
+visitato: false
+voto: ""
+lat: 41.890698
+lon: 12.53019
+---
 # Fanfulla 5/a
 
 #elettronica #jazz

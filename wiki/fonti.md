@@ -44,9 +44,9 @@ Telegram pubblica automaticamente un'anteprima web leggibile senza login all'ind
 
 ---
 
-## 2. Newsletter via Gmail (opzionale / consigliata per automatizzare al meglio)
+## 2. Newsletter via Gmail (attivo via IMAP)
 
-Se colleghi una casella Gmail dedicata tramite il plugin ufficiale di Gmail, queste sono le iscrizioni più utili da attivare:
+Casella Gmail dedicata collegata tramite IMAP (`fetch-newsletters.py` + comando `/mail` su Telegram / pulsante nell'app). Iscrizioni consigliate:
 - **Aggregatori:** Zero.eu (Roma), Oggi Roma, Tasty Beats, Culture Roma.
 - **Biglietterie/Alert:** DICE, Resident Advisor (Roma), Eventbrite, Xceed.
 - **Newsletter dirette di locali:** Largo Venue, Lanificio, Auditorium Parco della Musica, Casa del Jazz.

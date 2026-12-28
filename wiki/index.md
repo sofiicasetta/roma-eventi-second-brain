@@ -5,9 +5,11 @@ Catalogo delle pagine presenti nel *Second Brain* per gli eventi di Roma.
 ## Configurazione & Regole
 - [[preferenze|Preferenze Personali & Filtri]] — Gusti, generi (live, jam, stand-up, cinema, underground), zone e orientamento culturale.
 - [[fonti|Fonti Monitorate]] — Portali web pubblici, biglietterie, siti dei locali e newsletter Gmail.
+- [[templates/locale-template|Template Scheda Locale]] — Modello standard Obsidian per aggiungere nuovi locali.
 
-## Bollettini Eventi
+## Bollettini & Mappe
 - [[eventi/prossimi|Bollettino Eventi Roma (Prossimi appuntamenti)]] — Selezione filtrata degli eventi in programma.
+- [[Mappa di Roma.canvas|🗺 Mappa di Roma (Cittadella interattiva)]] — Mappa visiva di Roma per quartieri e locali colorati per genere.
 
 ## Locali & Spazi Culturali per Zona
 Ogni locale ha una scheda individuale in `wiki/locali/schede/` con `#tag` precisi per tipo, genere e quartiere.

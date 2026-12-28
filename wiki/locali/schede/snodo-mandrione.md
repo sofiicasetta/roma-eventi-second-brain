@@ -1,3 +1,11 @@
+---
+zona: "Mandrione"
+arci: false
+visitato: false
+voto: ""
+lat: 41.878437
+lon: 12.53516
+---
 # Snodo Mandrione
 
 #cultura

@@ -1,3 +1,11 @@
+---
+zona: "Trastevere"
+arci: false
+visitato: false
+voto: ""
+lat: 41.8874
+lon: 12.472119
+---
 # Alcazar Live
 
 #indie #standup

@@ -1,3 +1,11 @@
+---
+zona: "Appia Antica / Ardeatino"
+arci: false
+visitato: false
+voto: ""
+lat: 41.873388
+lon: 12.493767
+---
 # Casa del Jazz
 
 #jazz

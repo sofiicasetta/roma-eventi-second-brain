@@ -1,3 +1,11 @@
+---
+zona: "Garbatella"
+arci: false
+visitato: false
+voto: ""
+lat: 41.861917
+lon: 12.487606
+---
 # Villetta Social Lab
 
 #cultura

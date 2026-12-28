@@ -1,3 +1,11 @@
+---
+zona: "Ostiense / Garbatella"
+arci: false
+visitato: false
+voto: ""
+lat: 41.86209
+lon: 12.487131
+---
 # CSOA La Strada
 
 #indie

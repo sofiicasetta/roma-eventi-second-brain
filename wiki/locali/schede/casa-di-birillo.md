@@ -1,3 +1,11 @@
+---
+zona: "San Lorenzo"
+arci: false
+visitato: false
+voto: ""
+lat: 41.897501
+lon: 12.515542
+---
 # Casa di Birillo
 
 #jam

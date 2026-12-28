@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from telegram_common import REPO_ROOT, clean_markdown, load_env, send_text
+from telegram_common import REPO_ROOT, load_env, markdown_to_telegram_html, send_text
 
 
 def main() -> int:
@@ -23,8 +23,8 @@ def main() -> int:
     if not bulletin_path.exists():
         return 0
 
-    body = clean_markdown(bulletin_path.read_text(encoding="utf-8"))
-    send_text(token, chat_id, body)
+    body = markdown_to_telegram_html(bulletin_path.read_text(encoding="utf-8"))
+    send_text(token, chat_id, body, parse_mode="HTML")
     return 0
 
 

@@ -9,7 +9,7 @@ from scrapy.crawler import CrawlerProcess
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 OUT_PATH = REPO_ROOT / "raw" / "web_scrapy.md"
-MAX_CHARS_PER_SITE = 3000
+MAX_CHARS_PER_SITE = 2400
 
 URLS = [
     ("Trenta Formiche", "https://www.30formiche.it/"),
@@ -18,11 +18,29 @@ URLS = [
     ("Largo Venue", "https://www.largovenue.com/"),
     ("Cinema Troisi", "https://cinematroisi.it/"),
     ("Forte Prenestino", "https://www.forteprenestino.net/"),
-    ("Brancaleone", "https://cantierebrancaleone.com/"),
+    ("Brancaleone", "https://cantierebrancaleone.com/eventi/"),
     ("Zalib", "https://www.zalib.it/"),
     ("Auditorium", "https://www.auditorium.com/it/eventi/"),
-    ("Casa del Jazz", "https://www.casadeljazz.com/calendario/"),
+    ("Casa del Jazz", "https://www.casadeljazz.com/"),
 ]
+
+NOISE_PATTERNS = (
+    "cookie",
+    "informativa",
+    "privacy",
+    "acconsenti",
+    "keep the internet free",
+    "loading...",
+    "facebook",
+    "instagram",
+    "twitter",
+    "youtube",
+    "menu",
+    "home",
+    "contatti",
+    "chiudi",
+    "scarica l'app",
+)
 
 
 class RomeVenuesSpider(scrapy.Spider):
@@ -51,18 +69,24 @@ class RomeVenuesSpider(scrapy.Spider):
     def parse_site(self, response):
         label = response.meta["label"]
         url = response.meta["url"]
-        chunks = response.xpath(
-            "//main//text()[not(ancestor::script or ancestor::style or ancestor::noscript)]"
-        ).getall()
+        xp = (
+            "//main//text()[not(ancestor::script or ancestor::style or ancestor::noscript "
+            "or ancestor::nav or ancestor::footer or ancestor::aside "
+            "or ancestor::*[contains(@class,'cookie') or contains(@id,'cookie') or contains(@class,'menu')])]"
+        )
+        chunks = response.xpath(xp).getall()
         if not chunks:
             chunks = response.xpath(
-                "//body//text()[not(ancestor::script or ancestor::style or ancestor::noscript or ancestor::nav or ancestor::footer)]"
+                "//body//text()[not(ancestor::script or ancestor::style or ancestor::noscript "
+                "or ancestor::nav or ancestor::header or ancestor::footer or ancestor::aside "
+                "or ancestor::*[contains(@class,'cookie') or contains(@id,'cookie') or contains(@class,'menu')])]"
             ).getall()
         lines = []
         seen = set()
         for raw in chunks:
             line = re.sub(r"\s+", " ", raw).strip()
-            if len(line) < 3 or line in seen:
+            low = line.lower()
+            if len(line) < 4 or line in seen or any(pat in low for pat in NOISE_PATTERNS):
                 continue
             seen.add(line)
             lines.append(line)

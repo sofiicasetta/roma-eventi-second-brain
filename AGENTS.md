@@ -10,6 +10,7 @@ Questo workspace è un **LLM Wiki** (ispirato al pattern di Andrej Karpathy) ded
   - `wiki/fonti.md`: portali web pubblici, biglietterie e newsletter Gmail da consultare.
   - `wiki/locali/`: pagine indice per quadrante/zona e schede individuali in `wiki/locali/schede/` (ciascuna con `#tag` per tipo, genere e zona, più note personali dell'utente).
   - `wiki/eventi/prossimi.md`: bollettino aggiornato delle serate ed eventi consigliati.
+  - `wiki/templates/locale-template.md`: template standard con proprietà Obsidian (`zona`, `arci`, `visitato`, `voto`) per nuovi locali.
   - `wiki/index.md`: catalogo aggiornato di tutte le pagine presenti in `wiki/`.
   - `wiki/log.md`: registro cronologico delle operazioni effettuate sul wiki.
 
@@ -31,8 +32,10 @@ Questo workspace è un **LLM Wiki** (ispirato al pattern di Andrej Karpathy) ded
 3. **Query:**
    - Rispondi a domande come *"cosa c'è stasera vicino Trastevere?"*, *"dove trovo una jam session infrasettimanale?"* o *"quali posti richiedono tessera ARCI?"* consultando prima `wiki/index.md` e le pagine di `wiki/`.
 
-4. **Lint (Manutenzione periodica):**
+4. **Lint & Economia token (Manutenzione periodica):**
    - Rimuovi o archivia eventi passati da `wiki/eventi/prossimi.md`.
+   - Sposta in `raw/archivio/` le vecchie newsletter/note già integrate più vecchie di 7 giorni (lascia in `raw/` solo `web_scrapy.md`, `web_puppeteer.md` e gli input recenti non ancora processati).
+   - Leggi solo i file necessari (`wiki/preferenze.md`, `wiki/eventi/prossimi.md`, `wiki/index.md` e i nuovi file in `raw/`) evitando di rileggere tutte le 35 schede se non serve.
    - Verifica link rotti (`[[...]]`), pagine orfane o informazioni duplicate/superate in `wiki/locali/`.
    - Registra la pulizia in `wiki/log.md`.
 
@@ -40,5 +43,5 @@ Questo workspace è un **LLM Wiki** (ispirato al pattern di Andrej Karpathy) ded
    - Quando esegui l'aggiornamento notturno o periodico, dedica una breve ricerca mirata a scovare **nuovi locali, circoli ARCI, spazi culturali, rassegne, jam/stand-up o nuovi siti/newsletter/canali Telegram pubblici su Roma** in linea con `wiki/preferenze.md` (giovani, cultura progressista/indipendente/underground, niente ambienti di destra o puramente commerciali).
    - Se trovi nuovi posti o fonti affidabili e verificati:
      - Aggiungi i nuovi siti/canali a `wiki/fonti.md` (e, se serve, negli scraper `.agents/scrapers/`).
-     - Crea la nuova scheda individuale in `wiki/locali/schede/` con 1–2 `#tag` tra i 6 generi principali (`#jam`, `#standup`, `#jazz`, `#elettronica`, `#indie`, `#cultura`) e collegala alla relativa pagina di zona.
+     - Crea la nuova scheda individuale in `wiki/locali/schede/` usando `wiki/templates/locale-template.md` (con proprietà YAML `zona`, `arci`, `visitato`, `voto` e 1–2 `#tag` tra `#jam`, `#standup`, `#jazz`, `#elettronica`, `#indie`, `#cultura`), collegala alla relativa pagina di zona e riesegui `/usr/bin/python3 .agents/scripts/build_canvas_map.py` per espandere `wiki/Mappa di Roma.canvas`.
      - Segnala le nuove scoperte in `wiki/log.md` (e opzionalmente in fondo a `wiki/eventi/prossimi.md`).

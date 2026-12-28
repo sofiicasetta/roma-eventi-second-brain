@@ -1,3 +1,11 @@
+---
+zona: "Portonaccio / Tiburtina"
+arci: false
+visitato: false
+voto: ""
+lat: 41.894703
+lon: 12.541655
+---
 # Cieloterra
 
 #elettronica

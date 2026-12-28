@@ -1,3 +1,11 @@
+---
+zona: "Pigneto / Mandrione"
+arci: false
+visitato: false
+voto: ""
+lat: 41.890706
+lon: 12.534631
+---
 # Frissón
 
 #elettronica #cultura

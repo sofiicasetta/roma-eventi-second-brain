@@ -1,3 +1,11 @@
+---
+zona: "Centocelle"
+arci: false
+visitato: false
+voto: ""
+lat: 41.891781
+lon: 12.565841
+---
 # CSOA Forte Prenestino
 
 #indie #elettronica

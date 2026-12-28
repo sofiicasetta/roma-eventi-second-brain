@@ -26,7 +26,10 @@ from telegram_common import REPO_ROOT, load_env
 
 HOST = "127.0.0.1"
 PORT = 8765
-INDEX_HTML = Path(__file__).resolve().parent / "index.html"
+APP_DIR = Path(__file__).resolve().parent
+INDEX_HTML = APP_DIR / "index.html"
+ICON_PNG = APP_DIR / "icon.png"
+ICON_SVG = APP_DIR / "icon.svg"
 APP_HISTORY: List[Dict] = []
 
 
@@ -120,6 +123,47 @@ class BrainHandler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(html_bytes)))
             self.end_headers()
             self.wfile.write(html_bytes)
+            return
+
+        if self.path in {"/icon.png", "/apple-touch-icon.png"} and ICON_PNG.exists():
+            data = ICON_PNG.read_bytes()
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", "image/png")
+            self.send_header("Cache-Control", "public, max-age=3600")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
+
+        if self.path == "/icon.svg" and ICON_SVG.exists():
+            data = ICON_SVG.read_bytes()
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", "image/svg+xml")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
+
+        if self.path == "/manifest.json":
+            manifest = json.dumps(
+                {
+                    "name": "Roma Second Brain",
+                    "short_name": "Roma Brain",
+                    "start_url": "/",
+                    "display": "standalone",
+                    "background_color": "#0b0c10",
+                    "theme_color": "#0b0c10",
+                    "icons": [
+                        {"src": "/icon.png", "sizes": "1024x1024", "type": "image/png"},
+                        {"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml"},
+                    ],
+                }
+            ).encode("utf-8")
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", "application/manifest+json; charset=utf-8")
+            self.send_header("Content-Length", str(len(manifest)))
+            self.end_headers()
+            self.wfile.write(manifest)
             return
 
         if self.path == "/api/data":

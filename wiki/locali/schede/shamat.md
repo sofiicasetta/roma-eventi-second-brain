@@ -1,3 +1,11 @@
+---
+zona: "Centocelle"
+arci: false
+visitato: false
+voto: ""
+lat: 41.889786
+lon: 12.567898
+---
 # Shamat
 
 #jam #jazz

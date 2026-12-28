@@ -1,3 +1,11 @@
+---
+zona: "San Lorenzo"
+arci: false
+visitato: false
+voto: ""
+lat: 41.895444
+lon: 12.518254
+---
 # Communia
 
 #indie #standup

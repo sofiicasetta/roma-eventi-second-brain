@@ -1,3 +1,11 @@
+---
+zona: "Esquilino"
+arci: false
+visitato: false
+voto: ""
+lat: 41.89052
+lon: 12.511195
+---
 # Spin Time Labs
 
 #cultura

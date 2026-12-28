@@ -1,3 +1,11 @@
+---
+zona: "Trastevere"
+arci: false
+visitato: false
+voto: ""
+lat: 41.894128
+lon: 12.465149
+---
 # Zalib
 
 #jam

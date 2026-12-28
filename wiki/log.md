@@ -44,6 +44,19 @@
   - Estratto `.agents/scripts/brain_ai.py` condiviso tra bot Telegram e app web.
   - Creata app locale in `.agents/app/` (`server.py`, `index.html`, `com.sofiacasetta.roma-app.plist`) su `http://127.0.0.1:8765` con Bollettino, Locali filtrabili/modificabili, Chat AI + Flyer e Sync.
   - Aggiunta in `AGENTS.md` la regola #5 per la scoperta notturna di nuovi locali e siti utili.
+- **2026-12-28 — Aggiornamento bollettino & Lint (28 dic 2026 – 6 gen 2027):**
+  - Rimossi gli eventi passati (19–26 dicembre 2026) da `wiki/eventi/prossimi.md`.
+  - Aggiornato `wiki/eventi/prossimi.md` da `raw/web_scrapy.md`, `raw/web_puppeteer.md` e ricerca web per Capodanno e prima settimana di gennaio 2027.
+  - Aggiornato `wiki/fonti.md` indicando Gmail attivo via IMAP.
+- **2026-12-28 — Ottimizzazione token & Proprietà Obsidian:**
+  - Ripuliti `scrapy_events.py` e `puppeteer_events.mjs` da cookie/menu/footer (stile `defuddle`) e aggiunta regola `raw/archivio/` in `AGENTS.md`.
+  - Creato `wiki/templates/locale-template.md` e aggiunte Proprietà YAML (`zona`, `arci`, `visitato`, `voto`) alle 35 schede in `wiki/locali/schede/`.
+- **2026-12-28 — Mappa di Roma interattiva (Obsidian Canvas):**
+  - Generata mappa illustrata `wiki/assets/mappa-roma.png` e script `.agents/scripts/build_canvas_map.py`.
+  - Creato `wiki/Mappa di Roma.canvas` con tutte le 38 schede raggruppate geograficamente per quartiere attorno al Tevere e colorate per genere.
+- **2026-12-28 — Mappa interattiva reale di Roma nell'App:**
+  - Creato `.agents/scripts/geocode_venues.py` per aggiungere coordinate reali `lat`/`lon` (OpenStreetMap) nelle proprietà YAML delle schede dei locali.
+  - Aggiunta la scheda interattiva **Mappa** (Leaflet + CartoDB Dark Matter) in `.agents/app/index.html` con pin colorati per genere, filtri e tasto rapido Trastevere.
 - **2026-12-28 — Aggiornamento bollettino (28 dic – 4 gen 2027), Discovery & nuova pianificazione:**
   - Rimossi gli eventi passati (19–26 dicembre 2026) da `wiki/eventi/prossimi.md` e integrati i nuovi dati da `raw/web_puppeteer.md`, `raw/web_scrapy.md` e fonti web pubbliche per Capodanno e inizio gennaio 2027 (plugin Gmail non ancora autenticato).
   - Aggiunte 3 nuove schede in `wiki/locali/schede/` (`rhizome`, `frisson`, `nuovo-cinema-aquila`), collegate a `wiki/locali/pigneto-mandrione.md` e `wiki/index.md`, e aggiunto `cinemaaquila.it` in `wiki/fonti.md`.

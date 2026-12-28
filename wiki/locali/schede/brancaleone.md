@@ -1,3 +1,11 @@
+---
+zona: "Nomentano / Monte Sacro"
+arci: false
+visitato: false
+voto: ""
+lat: 41.936924
+lon: 12.54074
+---
 # Brancaleone
 
 #elettronica

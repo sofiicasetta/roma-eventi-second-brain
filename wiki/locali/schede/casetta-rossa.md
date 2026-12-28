@@ -1,3 +1,11 @@
+---
+zona: "Garbatella"
+arci: false
+visitato: false
+voto: ""
+lat: 41.864962
+lon: 12.48874
+---
 # Casetta Rossa
 
 #cultura

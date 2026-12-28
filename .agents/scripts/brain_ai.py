@@ -41,16 +41,43 @@ def load_venues() -> List[Dict]:
     for md in sorted(schede_dir.glob("*.md")):
         raw = md.read_text(encoding="utf-8")
         lines = raw.splitlines()
-        title = lines[0].lstrip("# ").strip() if lines else md.stem
+        body_start = 0
+        if lines and lines[0].strip() == "---":
+            for idx in range(1, min(len(lines), 25)):
+                if lines[idx].strip() == "---":
+                    body_start = idx + 1
+                    break
+        content_lines = [l for l in lines[body_start:] if l.strip()]
+        lat = None
+        lon = None
+        if body_start > 0:
+            for l in lines[1:body_start]:
+                if l.startswith("lat:"):
+                    try:
+                        lat = float(l.split(":", 1)[1].strip())
+                    except ValueError:
+                        pass
+                elif l.startswith("lon:"):
+                    try:
+                        lon = float(l.split(":", 1)[1].strip())
+                    except ValueError:
+                        pass
+        title = md.stem
+        for l in content_lines[:4]:
+            if l.startswith("# "):
+                title = l[2:].strip()
+                break
         tags = []
-        for l in lines[1:5]:
+        for l in content_lines[1:6]:
+            if l.startswith("- "):
+                continue
             found = re.findall(r"#([a-z0-9-]+)", l.lower())
             if found:
                 tags = found
                 break
 
         def _field(prefix: str) -> str:
-            for l in lines:
+            for l in content_lines:
                 if l.startswith(prefix):
                     return clean_markdown(l[len(prefix) :].strip())
             return ""
@@ -66,6 +93,8 @@ def load_venues() -> List[Dict]:
                 "offre": _field("- **Cosa offre:**"),
                 "sito": _field("- **Sito:**") or _field("- **Fonti:**"),
                 "note": _field("- **Note personali:**"),
+                "lat": lat,
+                "lon": lon,
             }
         )
     return venues
