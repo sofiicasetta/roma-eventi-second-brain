@@ -1,0 +1,8 @@
+# Boogie Club
+
+#jam #jazz
+
+- **Zona:** [[../ostiense-garbatella|Portuense]] (vicino Trastevere / Testaccio)
+- **Tipo:** Live club / ristorante informale
+- **Cosa offre:** Blues, rock, jazz e palchi aperti per artisti emergenti.
+- **Note personali:** *(da compilare)*

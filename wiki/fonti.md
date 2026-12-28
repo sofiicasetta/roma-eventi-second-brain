@@ -29,6 +29,7 @@
 - **Forte Prenestino:** https://www.forteprenestino.net
 - **Brancaleone:** https://cantierebrancaleone.com
 - **Cinema Troisi:** https://cinematroisi.it
+- **Nuovo Cinema Aquila:** https://www.cinemaaquila.it
 - **Zalib:** https://www.zalib.it
 - **Angelo Mai:** http://www.angelomai.org
 - **Largo Venue:** https://www.largovenue.com
@@ -36,6 +37,10 @@
 - **Lanificio:** https://www.lanificio.com
 - **Auditorium Parco della Musica:** https://www.auditorium.com
 - **Casa del Jazz:** https://www.casadeljazz.com
+
+### Canali Telegram pubblici (`t.me/s/...`)
+Telegram pubblica automaticamente un'anteprima web leggibile senza login all'indirizzo `https://t.me/s/<nomecanale>`. Aggiungi qui i link ai canali di collettivi, circoli e aggregatori romani che segui:
+- *(Incolla qui i link nel formato `https://t.me/s/<nomecanale>` — ad es. canali di circoli ARCI, collettivi elettronici o serate di quartiere trovati nelle bio dei locali).*
 
 ---
 

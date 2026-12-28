@@ -1,0 +1,8 @@
+# Le Mura
+
+#indie #standup
+
+- **Zona:** [[../san-lorenzo-nomentano|San Lorenzo]] (Via di Porta Labicana)
+- **Tipo:** Locale / spazio culturale storico della zona universitaria
+- **Cosa offre:** Musica dal vivo, concerti indipendenti, microfoni aperti comici e DJ set.
+- **Note personali:** *(da compilare)*

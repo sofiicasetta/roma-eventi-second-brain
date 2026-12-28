@@ -1,41 +1,11 @@
 # Locali — Ostiense, Garbatella & Portuense
 
-Vedi anche: [[trastevere|Trastevere]] · [[pigneto-mandrione|Pigneto & Mandrione]]
+Torna a [[../index|Indice]]
 
----
-
-## CSOA La Strada
-- **Zona:** Ostiense / Garbatella (Via Passino)
-- **Tipo:** Centro sociale autogestito
-- **Cosa offre:** Concerti live (punk, ska, folk, alternative), clubbing indipendente, assemblee e presentazioni di libri.
-- **Note personali:** *(da compilare)*
-
-## Jey Club
-- **Zona:** Ostiense (Via Ostiense, 385)
-- **Tipo:** Associazione culturale / club musicale
-- **Cosa offre:** **Musica dal vivo, jazz, blues e jam session** periodiche (spesso infrasettimanali).
-- **Note personali:** *(da compilare)*
-
-## Casetta Rossa
-- **Zona:** Garbatella (Parco Cavallo Pazzo)
-- **Tipo:** Presidio socio-culturale e ristorazione solidale
-- **Cosa offre:** Festival estivo gratuito (*Festa dell'Altra Estate*), cinema, teatro, poesia, dibattiti, festival del fumetto e concerti.
-- **Note personali:** *(da compilare)*
-
-## Villetta Social Lab
-- **Zona:** Garbatella
-- **Tipo:** Spazio sociale autogestito
-- **Cosa offre:** Rassegne culturali, musica acustica, folk, cantautorato e presentazioni.
-- **Note personali:** *(da compilare)*
-
-## Pulp
-- **Zona:** Garbatella (Piazza Giovanni da Triora)
-- **Tipo:** Locale / live bar
-- **Cosa offre:** Serate con **jam session**, open mic e groove serali (frequentemente infrasettimanali).
-- **Note personali:** *(da compilare)*
-
-## Boogie Club
-- **Zona:** Portuense (vicino Trastevere / Testaccio)
-- **Tipo:** Live club / ristorante informale
-- **Cosa offre:** Blues, rock, jazz e palchi aperti per artisti emergenti.
-- **Note personali:** *(da compilare)*
+## Schede dei locali
+- [[schede/csoa-la-strada|CSOA La Strada]] — Centro sociale autogestito (punk, ska, folk, clubbing indipendente, assemblee, libri).
+- [[schede/jey-club|Jey Club]] — Associazione culturale e club musicale (jazz, blues e **jam session**).
+- [[schede/casetta-rossa|Casetta Rossa]] — Presidio socio-culturale (festival estivo gratuito, cinema, teatro, poesia, dibattiti, concerti).
+- [[schede/villetta-social-lab|Villetta Social Lab]] — Spazio sociale autogestito (musica acustica, folk, cantautorato, presentazioni).
+- [[schede/pulp|Pulp]] — Live bar con **jam session**, open mic e groove serali.
+- [[schede/boogie-club|Boogie Club]] — Live club informale (blues, rock, jazz e palchi aperti).

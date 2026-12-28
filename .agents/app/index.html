@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Roma Second Brain</title>
+  <style>
+    :root {
+      --bg: #0f1116;
+      --bg-elev: #171a22;
+      --bg-card: #1d212b;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #eef0f6;
+      --muted: #9aa3b5;
+      --accent: #e88d67;
+      --accent-2: #f3c677;
+      --jam: #2ecc71;
+      --standup: #f1c40f;
+      --jazz: #00bcd4;
+      --elettronica: #4f7bff;
+      --indie: #c850ff;
+      --cultura: #ff6b6b;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+      background: radial-gradient(circle at top right, #1f1b2e 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(14px);
+      background: rgba(15, 17, 22, 0.82);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 12px rgba(232, 141, 103, 0.65);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+    .brand span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 550;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    .tab-btn.active {
+      color: #121318;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+    .view { display: none; }
+    .view.active { display: block; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      align-items: center;
+    }
+    input[type="text"], textarea, select {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+    }
+    input[type="text"]:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .chip.active {
+      border-color: var(--accent);
+      color: var(--text);
+      background: rgba(232, 141, 103, 0.16);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 640;
+      letter-spacing: -0.01em;
+    }
+    .meta { font-size: 12.5px; color: var(--muted); }
+    .body-text { font-size: 13.5px; line-height: 1.5; color: #d7dce6; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+    }
+    .tag-jam { background: rgba(46,204,113,0.18); color: #6be89f; }
+    .tag-standup { background: rgba(241,196,15,0.18); color: #f8dc65; }
+    .tag-jazz { background: rgba(0,188,212,0.18); color: #5ce1f2; }
+    .tag-elettronica { background: rgba(79,123,255,0.20); color: #8aaaff; }
+    .tag-indie { background: rgba(200,80,255,0.18); color: #df98ff; }
+    .tag-cultura { background: rgba(255,107,107,0.18); color: #ff9c9c; }
+    .btn {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 550;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { border-color: rgba(255,255,255,0.25); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #14151a;
+      border: none;
+    }
+    .bulletin-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .bulletin-section h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: var(--accent-2);
+    }
+    .bulletin-section ul {
+      margin: 6px 0;
+      padding-left: 18px;
+      line-height: 1.55;
+      font-size: 13.5px;
+      color: #dde2ec;
+    }
+    .bulletin-section li { margin-bottom: 6px; }
+    .bulletin-section h3 {
+      margin: 14px 0 6px;
+      font-size: 14px;
+      color: var(--accent);
+    }
+    .chat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      height: 68vh;
+      min-height: 420px;
+      overflow: hidden;
+    }
+    .chat-log {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .msg {
+      max-width: 82%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, rgba(232,141,103,0.25), rgba(243,198,119,0.20));
+      border: 1px solid rgba(232,141,103,0.35);
+    }
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+    }
+    .chat-input {
+      border-top: 1px solid var(--border);
+      padding: 12px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: rgba(15, 17, 22, 0.55);
+    }
+    .chat-input input[type="text"] { flex: 1; min-width: 220px; }
+    .note-box {
+      display: flex;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .note-box input { flex: 1; font-size: 12px; padding: 6px 9px; }
+    .status-pill {
+      font-size: 12px;
+      color: var(--accent-2);
+      margin-left: auto;
+    }
+    a { color: var(--accent-2); }
+    pre.doc {
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #d6dce8;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <div>
+        <h1>Roma Second Brain</h1>
+        <span>Trastevere · San Lorenzo · Pigneto · Ostiense · Centocelle</span>
+      </div>
+    </div>
+    <nav>
+      <button class="tab-btn active" data-tab="bollettino">Bollettino</button>
+      <button class="tab-btn" data-tab="locali">Locali</button>
+      <button class="tab-btn" data-tab="chat">Parla col Brain</button>
+      <button class="tab-btn" data-tab="fonti">Fonti &amp; Sync</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-bollettino" class="view active">
+      <div class="toolbar">
+        <input type="text" id="bulletin-filter" placeholder="Filtra nel bollettino (es. Trastevere, jazz, Alcazar, ARCI)..." style="flex:1;min-width:240px" />
+        <button class="btn" onclick="loadData()">Aggiorna vista</button>
+      </div>
+      <div id="bulletin-content"></div>
+    </section>
+
+    <section id="view-locali" class="view">
+      <div class="toolbar">
+        <input type="text" id="venue-search" placeholder="Cerca locale, tipo o parola..." style="flex:1;min-width:210px" />
+        <select id="zone-filter">
+          <option value="">Tutte le zone</option>
+          <option value="trastevere">Trastevere</option>
+          <option value="san lorenzo">San Lorenzo / Nomentano</option>
+          <option value="pigneto">Pigneto / Mandrione</option>
+          <option value="ostiense">Ostiense / Garbatella / Portuense</option>
+          <option value="centocelle">Portonaccio / Prenestina / Centocelle</option>
+        </select>
+      </div>
+      <div class="toolbar">
+        <div class="chip-row" id="genre-chips">
+          <button class="chip active" data-genre="">Tutti</button>
+          <button class="chip" data-genre="jam">#jam</button>
+          <button class="chip" data-genre="standup">#standup</button>
+          <button class="chip" data-genre="jazz">#jazz</button>
+          <button class="chip" data-genre="elettronica">#elettronica</button>
+          <button class="chip" data-genre="indie">#indie</button>
+          <button class="chip" data-genre="cultura">#cultura</button>
+        </div>
+        <span class="status-pill" id="venue-count"></span>
+      </div>
+      <div class="grid" id="venues-grid"></div>
+    </section>
+
+    <section id="view-chat" class="view">
+      <div class="toolbar">
+        <span class="meta" id="ai-status">Verifica AI...</span>
+        <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">
+          <label class="btn" style="cursor:pointer">
+            📷 Analizza Flyer
+            <input type="file" id="flyer-input" accept="image/*" style="display:none" />
+          </label>
+          <button class="btn" onclick="saveAsNote()">📝 Salva testo in raw/</button>
+          <button class="btn" onclick="resetChat()">Nuova chat</button>
+        </div>
+      </div>
+      <div class="chat-box">
+        <div class="chat-log" id="chat-log">
+          <div class="msg bot">Ciao Sofia! Chiedimi cosa fare a Roma in base alle tue preferenze, quali locali hanno jam session o carica la foto di un flyer visto in giro.</div>
+        </div>
+        <form class="chat-input" onsubmit="sendChat(event)">
+          <input type="text" id="chat-text" placeholder="Scrivi una domanda (es. 'che faccio a Trastevere senza tessera ARCI?')..." />
+          <button type="submit" class="btn btn-primary">Invia</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="view-fonti" class="view">
+      <div class="toolbar">
+        <button class="btn btn-primary" onclick="runSync('mail')">✉️ Scarica Gmail</button>
+        <button class="btn btn-primary" onclick="runSync('scrapers')">🕷️ Aggiorna Siti (Scrapy + Puppeteer)</button>
+        <button class="btn" onclick="runSync('telegram')">✈️ Invia Bollettino su Telegram</button>
+        <span class="status-pill" id="sync-status"></span>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Preferenze attive</h3>
+          <pre class="doc" id="pref-doc"></pre>
+        </div>
+        <div class="card">
+          <h3>File recenti in raw/</h3>
+          <div id="raw-list" class="body-text"></div>
+        </div>
+        <div class="card" style="grid-column: 1 / -1">
+          <h3>Fonti monitorate</h3>
+          <pre class="doc" id="fonti-doc"></pre>
+        </div>
+        <div class="card" style="grid-column: 1 / -1">
+          <h3>Registro attività (log.md)</h3>
+          <pre class="doc" id="log-doc"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let STATE = { bulletin_md: "", venues: [], preferenze_md: "", fonti_md: "", log_md: "", raw_files: [], ai_enabled: false };
+    let SELECTED_GENRE = "";
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("view-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function cleanLinks(s) {
+      return s
+        .replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, "$1")
+        .replace(/\[\[([^\]]+)\]\]/g, "$1");
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function formatInline(s) {
+      let out = esc(cleanLinks(s));
+      out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+      out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+      return out;
+    }
+
+    function renderBulletin() {
+      const q = document.getElementById("bulletin-filter").value.trim().toLowerCase();
+      const lines = STATE.bulletin_md.split("\n");
+      const sections = [];
+      let current = { title: "Riepilogo", items: [] };
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line || line === "---" || line.startsWith("# ")) continue;
+        if (line.startsWith("## ")) {
+          if (current.items.length) sections.push(current);
+          current = { title: cleanLinks(line.slice(3)), items: [] };
+        } else {
+          current.items.push(line);
+        }
+      }
+      if (current.items.length) sections.push(current);
+
+      const container = document.getElementById("bulletin-content");
+      let html = "";
+      for (const sec of sections) {
+        const filtered = q ? sec.items.filter(i => i.toLowerCase().includes(q) || i.startsWith("### ")) : sec.items;
+        if (q && !filtered.some(i => !i.startsWith("### "))) continue;
+        let inner = "";
+        let inUl = false;
+        for (const item of filtered) {
+          if (item.startsWith("### ")) {
+            if (inUl) { inner += "</ul>"; inUl = false; }
+            inner += `<h3>${formatInline(item.slice(4))}</h3>`;
+          } else if (item.startsWith("* ") || item.startsWith("- ")) {
+            if (!inUl) { inner += "<ul>"; inUl = true; }
+            inner += `<li>${formatInline(item.slice(2))}</li>`;
+          } else if (item.startsWith("> ")) {
+            if (inUl) { inner += "</ul>"; inUl = false; }
+            inner += `<p class="meta">${formatInline(item.slice(2))}</p>`;
+          } else {
+            if (inUl) { inner += "</ul>"; inUl = false; }
+            inner += `<p class="body-text">${formatInline(item)}</p>`;
+          }
+        }
+        if (inUl) inner += "</ul>";
+        html += `<div class="bulletin-section"><h2>${esc(sec.title)}</h2>${inner}</div>`;
+      }
+      container.innerHTML = html || `<div class="bulletin-section"><p class="meta">Nessun elemento trovato nel bollettino.</p></div>`;
+    }
+
+    function renderVenues() {
+      const q = document.getElementById("venue-search").value.trim().toLowerCase();
+      const zone = document.getElementById("zone-filter").value.toLowerCase();
+      const list = STATE.venues.filter(v => {
+        if (SELECTED_GENRE && !v.tags.includes(SELECTED_GENRE)) return false;
+        if (zone) {
+          const z = v.zona.toLowerCase();
+          if (zone === "san lorenzo" && !(z.includes("san lorenzo") || z.includes("nomentano"))) return false;
+          else if (zone === "ostiense" && !(z.includes("ostiense") || z.includes("garbatella") || z.includes("portuense"))) return false;
+          else if (zone === "centocelle" && !(z.includes("portonaccio") || z.includes("prenestina") || z.includes("centocelle"))) return false;
+          else if (!["san lorenzo", "ostiense", "centocelle"].includes(zone) && !z.includes(zone)) return false;
+        }
+        if (q) {
+          const hay = [v.name, v.zona, v.tipo, v.offre, v.note, ...v.tags].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      document.getElementById("venue-count").textContent = `${list.length} locali`;
+      const grid = document.getElementById("venues-grid");
+      grid.innerHTML = list.map(v => {
+        const tagsHtml = v.tags.map(t => `<span class="tag tag-${esc(t)}">#${esc(t)}</span>`).join("");
+        const linkHtml = v.sito && v.sito.startsWith("http")
+          ? `<a class="btn" href="${esc(v.sito.split(" ")[0])}" target="_blank" rel="noreferrer">Apri sito ↗</a>`
+          : "";
+        const cleanNote = v.note.replace(/\*/g, "");
+        return `
+          <div class="card">
+            <div class="tags">${tagsHtml}</div>
+            <h3>${esc(v.name)}</h3>
+            <div class="meta">${esc(v.zona)} · ${esc(v.tipo)}</div>
+            <div class="body-text">${esc(v.offre)}</div>
+            ${linkHtml ? `<div>${linkHtml}</div>` : ""}
+            <div class="note-box">
+              <input type="text" id="note-${esc(v.id)}" value="${esc(cleanNote === '(da compilare)' || cleanNote === '(da compilare dopo la prima visita)' ? '' : cleanNote)}" placeholder="Aggiungi nota personale..." />
+              <button class="btn" onclick="saveVenueNote('${esc(v.id)}', this)">Salva</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    async function saveVenueNote(id, btn) {
+      const input = document.getElementById("note-" + id);
+      btn.textContent = "...";
+      const res = await fetch("/api/venue-note", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, note: input.value })
+      });
+      btn.textContent = res.ok ? "Salvato ✓" : "Errore";
+      setTimeout(() => (btn.textContent = "Salva"), 1500);
+    }
+
+    function appendMsg(role, text) {
+      const log = document.getElementById("chat-log");
+      const div = document.createElement("div");
+      div.className = "msg " + role;
+      div.textContent = text;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+      return div;
+    }
+
+    async function sendChat(e) {
+      e.preventDefault();
+      const input = document.getElementById("chat-text");
+      const msg = input.value.trim();
+      if (!msg) return;
+      input.value = "";
+      appendMsg("user", msg);
+      const pending = appendMsg("bot", "Sto pensando...");
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: msg })
+        });
+        const data = await res.json();
+        pending.textContent = data.reply || data.error || "Errore sconosciuto.";
+      } catch (err) {
+        pending.textContent = "Errore di connessione al server locale.";
+      }
+    }
+
+    async function resetChat() {
+      await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reset: true })
+      });
+      document.getElementById("chat-log").innerHTML = `<div class="msg bot">Nuova chat avviata! Dimmi pure.</div>`;
+    }
+
+    async function saveAsNote() {
+      const input = document.getElementById("chat-text");
+      const text = input.value.trim();
+      if (!text) return alert("Scrivi prima il testo della nota nella casella in basso.");
+      const res = await fetch("/api/note", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        input.value = "";
+        appendMsg("bot", `Nota salvata in raw/${data.file}`);
+        loadData();
+      } else {
+        alert(data.error || "Errore salvataggio nota");
+      }
+    }
+
+    document.getElementById("flyer-input").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      appendMsg("user", `📷 Caricato flyer: ${file.name}`);
+      const pending = appendMsg("bot", "Salvo e analizzo la locandina...");
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const res = await fetch("/api/flyer", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ image_base64: reader.result, mime: file.type || "image/jpeg" })
+          });
+          const data = await res.json();
+          pending.textContent = data.error ? `Errore: ${data.error}` : `Salvato in raw/${data.file}\n\n${data.analysis}`;
+          loadData();
+        } catch {
+          pending.textContent = "Errore caricamento flyer.";
+        }
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    });
+
+    async function runSync(action) {
+      const st = document.getElementById("sync-status");
+      st.textContent = "Operazione in corso...";
+      try {
+        const res = await fetch("/api/sync", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action })
+        });
+        const data = await res.json();
+        st.textContent = data.message || data.error || "Fatto.";
+        loadData();
+      } catch {
+        st.textContent = "Errore esecuzione comando.";
+      }
+    }
+
+    async function loadData() {
+      const res = await fetch("/api/data");
+      STATE = await res.json();
+      renderBulletin();
+      renderVenues();
+      document.getElementById("pref-doc").textContent = cleanLinks(STATE.preferenze_md);
+      document.getElementById("fonti-doc").textContent = cleanLinks(STATE.fonti_md);
+      document.getElementById("log-doc").textContent = STATE.log_md;
+      document.getElementById("raw-list").innerHTML = STATE.raw_files
+        .map(f => `<div>• <strong>${esc(f.name)}</strong> <span class="meta">(${f.size_kb} KB · ${f.modified})</span></div>`)
+        .join("") || "<span class='meta'>Nessun file in raw/</span>";
+      document.getElementById("ai-status").textContent = STATE.ai_enabled
+        ? "Chat AI attiva (Gemini)"
+        : "Modalità sola lettura: aggiungi GEMINI_API_KEY in ~/.gemini/config/roma-telegram.env";
+    }
+
+    document.getElementById("bulletin-filter").addEventListener("input", renderBulletin);
+    document.getElementById("venue-search").addEventListener("input", renderVenues);
+    document.getElementById("zone-filter").addEventListener("change", renderVenues);
+    document.querySelectorAll("#genre-chips .chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#genre-chips .chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        SELECTED_GENRE = chip.dataset.genre;
+        renderVenues();
+      });
+    });
+
+    loadData();
+  </script>
+</body>
+</html>

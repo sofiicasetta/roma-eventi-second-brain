@@ -1,57 +1,17 @@
 # Locali — Portonaccio, Prenestina & Centocelle
 
-Vedi anche: [[san-lorenzo-nomentano|San Lorenzo & Nomentano]] · [[pigneto-mandrione|Pigneto & Mandrione]]
+Torna a [[../index|Indice]]
 
----
-
-## MONK Roma
-- **Zona:** Portonaccio (Via Giuseppe Mirri)
-- **Tipo:** Circolo ARCI *(richiede tessera ARCI)*
-- **Cosa offre:** Concerti live (indie, alternative, jazz, elettronica), talk, mercatini, giardino estivo e clubbing.
-- **Sito:** https://www.monkroma.it
-- **Note personali:** *(da compilare)*
-
-## Largo Venue
-- **Zona:** Prenestina / East Roma
-- **Tipo:** Live club e spazio polifunzionale
-- **Cosa offre:** Concerti indie-pop, rap, cantautorato, band nazionali/internazionali e serate clubbing giovani.
-- **Sito:** https://www.largovenue.com *(ha anche newsletter)*
-- **Note personali:** *(da compilare)*
-
-## Cieloterra
-- **Zona:** Portonaccio / Tiburtina (Via di Portonaccio)
-- **Tipo:** Club elettronico underground
-- **Cosa offre:** Musica elettronica, techno, hardgroove e serate club (es. *NEON*, *Rebel Rebel*).
-- **Fonti:** Resident Advisor / Xceed / canali ufficiali.
-- **Note personali:** *(da compilare)*
-
-## CSOA Forte Prenestino
-- **Zona:** Centocelle (Via Federico Delpino)
-- **Tipo:** Centro sociale occupato e autogestito
-- **Cosa offre:** Grandi festival indipendenti (*Crack!*, *Enotica*), concerti punk/folk/sperimentali ed elettronica d'avanguardia.
-- **Sito:** https://www.forteprenestino.net
-- **Note personali:** *(da compilare)*
-
-## CSOA Ex Snia Viscosa
-- **Zona:** Portonaccio / Pigneto (Lago Ex Snia)
-- **Tipo:** Spazio sociale e ambientale
-- **Cosa offre:** Assemblee, presentazioni di libri, cineforum e concerti di autofinanziamento.
-- **Note personali:** *(da compilare)*
-
-## Shamat
-- **Zona:** Centocelle (Via delle Palme, 108)
-- **Tipo:** Vini, oli e spazio musicale di quartiere
-- **Cosa offre:** **Jam session jazz** curate da musicisti romani (spesso di domenica).
-- **Note personali:** *(da compilare)*
-
-## Poppyficio
-- **Zona:** Centocelle (Via degli Olivi, 29)
-- **Tipo:** Piccolo circolo ARCI *(richiede tessera ARCI)*
-- **Cosa offre:** Cucina territoriale, incontri culturali e piccoli eventi musicali underground.
-- **Note personali:** *(da compilare)*
-
----
+## Schede dei locali
+- [[schede/monk-roma|MONK Roma]] — Grande circolo ARCI (concerti indie/alternative/jazz/elettronica, talk, mercatini, giardino estivo).
+- [[schede/largo-venue|Largo Venue]] — Live club e spazio polifunzionale (indie, rap, cantautorato, clubbing).
+- [[schede/cieloterra|Cieloterra]] — Club elettronico underground (techno, hardgroove).
+- [[schede/forte-prenestino|CSOA Forte Prenestino]] — Centro sociale occupato e autogestito (grandi festival indipendenti, punk, folk, elettronica d'avanguardia).
+- [[schede/ex-snia-viscosa|CSOA Ex Snia Viscosa]] — Spazio sociale e ambientale (assemblee, libri, cineforum, concerti).
+- [[schede/shamat|Shamat]] — Spazio musicale di quartiere (**jam session jazz** curate da musicisti romani).
+- [[schede/poppyficio|Poppyficio]] — Piccolo circolo ARCI con cucina ed eventi musicali underground.
 
 ## Altri spazi cittadini rilevanti (fuori quadrante)
-- **Spin Time Labs** *(Via di Santa Croce in Gerusalemme)*: spazio occupato con assemblee, mostre d'arte contemporanea e iniziative cittadine.
-- **Auditorium Parco della Musica** (`https://www.auditorium.com`) & **Casa del Jazz** (`https://www.casadeljazz.com`): grandi poli per concerti, jazz e rassegne culturali (entrambi con newsletter).
+- [[schede/spin-time-labs|Spin Time Labs]] — Spazio occupato (assemblee, mostre, iniziative cittadine).
+- [[schede/auditorium-parco-della-musica|Auditorium Parco della Musica]] — Grande polo per concerti, jazz, festival e cultura.
+- [[schede/casa-del-jazz|Casa del Jazz]] — Polo dedicato a concerti e festival jazz.

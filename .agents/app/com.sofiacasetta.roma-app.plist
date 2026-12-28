@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.sofiacasetta.roma-app</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/python3</string>
+    <string>/Users/sofiacasetta/.gemini/antigravity/scratch/roma-second-brain/.agents/app/server.py</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/sofiacasetta/.gemini/antigravity/scratch/roma-second-brain</string>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/Users/sofiacasetta/Library/Logs/roma-app.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/sofiacasetta/Library/Logs/roma-app.log</string>
+</dict>
+</plist>
