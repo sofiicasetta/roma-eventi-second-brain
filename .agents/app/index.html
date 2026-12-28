@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Roma Second Brain</title>
+  <title>Eventini Roma</title>
   <link rel="icon" type="image/png" href="/icon.png" />
   <link rel="apple-touch-icon" sizes="1024x1024" href="/icon.png" />
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#ffd180" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet" />
   <link href="https://unpkg.com/maplibre-gl/dist/maplibre-gl.css" rel="stylesheet" />
   <script src="https://unpkg.com/maplibre-gl/dist/maplibre-gl.js"></script>
   <style>
@@ -38,7 +38,7 @@
       --elettronica: #60a5fa;
       --indie: #d977ff;
       --cultura: #fb7185;
-      --display: "Syne", "Arial Black", system-ui, sans-serif;
+      --display: "Unbounded", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     * { box-sizing: border-box; }
@@ -84,11 +84,11 @@
     .brand h1 {
       margin: 0;
       font-family: var(--display);
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       color: var(--ink);
-      line-height: 1.05;
+      line-height: 1.18;
     }
     .brand p {
       margin: 2px 0 0;
@@ -167,11 +167,11 @@
     .hero-banner h2 {
       margin: 0 0 6px;
       font-family: var(--display);
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       color: var(--ink);
-      line-height: 1.1;
+      line-height: 1.18;
     }
     .hero-banner p {
       margin: 0;
@@ -296,8 +296,9 @@
     .day-header h3 {
       margin: 0;
       font-family: var(--display);
-      font-size: 20px;
-      font-weight: 800;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       color: var(--ink);
     }
     .zone-block { margin-bottom: 14px; }
@@ -366,10 +367,11 @@
     .venue-card h3 {
       margin: 0;
       font-family: var(--display);
-      font-size: 19px;
-      font-weight: 800;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       color: var(--ink);
-      line-height: 1.15;
+      line-height: 1.22;
     }
     .meta { font-size: 12.5px; font-weight: 700; color: #2c2824; }
     .body-text { font-size: 13.5px; font-weight: 500; line-height: 1.5; color: var(--ink); }
@@ -519,8 +521,9 @@
     .panel-card h3 {
       margin: 0;
       font-family: var(--display);
-      font-size: 19px;
-      font-weight: 800;
+      font-size: 17.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       color: var(--ink);
     }
     .source-pills { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -567,8 +570,9 @@
     }
     .section-title {
       font-family: var(--display);
-      font-size: 21px;
-      font-weight: 800;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       margin: 0 0 12px;
       color: var(--ink);
     }
@@ -716,9 +720,9 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <img src="/icon.png" alt="Roma Second Brain" onerror="this.style.display='none'" />
+        <img src="/icon.png" alt="Eventini Roma" onerror="this.style.display='none'" />
         <div>
-          <h1>Roma Second Brain</h1>
+          <h1>Eventini Roma</h1>
           <p>Trastevere · San Lorenzo · Pigneto · Ostiense · Centocelle</p>
         </div>
       </div>
@@ -885,7 +889,7 @@
             <div class="msg bot">Ciao Sofia! Chiedimi cosa fare a Roma in base alle tue preferenze, quali locali hanno jam session o carica qui la foto di una locandina.</div>
           </div>
           <form class="chat-input" onsubmit="sendChat(event)">
-            <input type="text" id="chat-text" placeholder="Scrivi una domanda libera al tuo Second Brain..." />
+            <input type="text" id="chat-text" placeholder="Scrivi una domanda libera a Eventini Roma..." />
             <button type="submit" class="btn btn-primary">Invia</button>
           </form>
         </div>

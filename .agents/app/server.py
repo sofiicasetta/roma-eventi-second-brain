@@ -147,12 +147,12 @@ class BrainHandler(BaseHTTPRequestHandler):
         if self.path == "/manifest.json":
             manifest = json.dumps(
                 {
-                    "name": "Roma Second Brain",
-                    "short_name": "Roma Brain",
+                    "name": "Eventini Roma",
+                    "short_name": "Eventini Roma",
                     "start_url": "/",
                     "display": "standalone",
-                    "background_color": "#0b0c10",
-                    "theme_color": "#0b0c10",
+                    "background_color": "#ffd180",
+                    "theme_color": "#ffd180",
                     "icons": [
                         {"src": "/icon.png", "sizes": "1024x1024", "type": "image/png"},
                         {"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml"},
@@ -260,7 +260,7 @@ class BrainHandler(BaseHTTPRequestHandler):
 
 def main() -> int:
     server = ThreadingHTTPServer((HOST, PORT), BrainHandler)
-    print(f"Roma Second Brain App attiva su http://{HOST}:{PORT}")
+    print(f"Eventini Roma App attiva su http://{HOST}:{PORT}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
